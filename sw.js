@@ -1,6 +1,9 @@
 // İnternetsiz açılış: önce telefondaki kopya, arkada yenisi
-const A='s4-1.35',D=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png'];
+const A='s4-1.36',D=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(A).then(c=>c.addAll(D.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==A).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
 e.respondWith(caches.open(A).then(async c=>{const v=await c.match(e.request,{ignoreSearch:true}),n=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok&&!r.redirected)c.put(e.request,r.clone());return r});if(e.request.mode==='navigate'){if(!v)return n;e.waitUntil(n.catch(()=>{}));return Promise.race([n.then(r=>r.ok?r.clone():v).catch(()=>v),new Promise(k=>setTimeout(()=>k(v),3000))])}if(v){e.waitUntil(n.catch(()=>{}));return v}return n}))});
+// bildirim gelince göster, dokununca programı aç
+self.addEventListener('push',e=>{let v={};try{v=e.data.json()}catch(x){}e.waitUntil(Promise.all([self.registration.showNotification(v.b||'Neredeyim',{body:v.g||'Yeni kayıt var',icon:'ikon-192.png',badge:'ikon-192.png',lang:'tr',data:{a:v.a||'isler'}}),self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>l.forEach(c=>c.postMessage({yeni:1})))]))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const a=e.notification.data?.a||'isler';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(c=>c.url.startsWith(self.registration.scope));if(c){c.postMessage({yeni:1,ac:a});return c.focus()}return self.clients.openWindow('./#'+a)}))});
