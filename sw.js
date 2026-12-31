@@ -1,5 +1,5 @@
 // İnternetsiz açılış: önce telefondaki kopya, arkada yenisi
-const P='pdf-3.11',A='s4-2.56',D=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png','jspdf.js','rapor-r.ttf','rapor-b.ttf','rapor-t.ttf','logo-bakanlik.jpg','logo-dsi.jpg','selam-gun.webp','selam-aksam.webp','imalat.webp','imalat-kol.webp','su-a.webp','su-b.webp','su-v.webp','silindir-m.webp','silindir-y.webp'];
+const P='pdf-3.11',A='s4-2.57',D=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png','jspdf.js','rapor-r.ttf','rapor-b.ttf','rapor-t.ttf','logo-bakanlik.jpg','logo-dsi.jpg','selam-gun.webp','selam-aksam.webp','imalat.webp','imalat-kol.webp','su-a.webp','su-b.webp','su-v.webp','silindir-m.webp','silindir-y.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(A).then(c=>c.addAll(D.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==A&&n!==P).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
