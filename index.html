@@ -1076,6 +1076,37 @@ html,body,body *{touch-action:pan-x pan-y}#slm{position:fixed;z-index:3000;left:
 .mz-gs.ac{display:block}
 body:has(#mzw.ac) #nv{display:none}
 .mz-wg>*{flex-shrink:0}
+/* kamera ile veriş: tam ekran görüntü, ortada çerçeve */
+html.mzkam #nv{display:none}html.mzkam #mzp{bottom:0}
+.mz-kam,.mz-fb{z-index:8}
+.mz-kam{background:#000}
+.mz-ks{position:relative;flex:1;min-height:0;overflow:hidden}
+.mz-ks video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mz-kp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 7%}
+.mz-kc{width:100%;max-height:60%;border:3px solid var(--mz-y);border-radius:14px;box-shadow:0 0 0 100vmax #0000008c}
+.mz-ki{position:absolute;left:0;right:0;top:14px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 16px;text-align:center;text-shadow:0 1px 3px #000}
+.mz-ki b{font-size:19px;font-weight:800}
+.mz-ki small{font-size:14.5px;color:#e6eef0}
+.mz-ko2{position:absolute;left:12px;right:12px;bottom:14px;margin:0;padding:10px 12px;border-radius:12px;background:#000000a6;text-align:center;font-size:16px;font-weight:700;min-height:22px}
+#mzkam .mz-kd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:12px 12px calc(14px + env(safe-area-inset-bottom));background:#0b1a1f}
+.mz-kd button:not(.mz-kx){min-height:48px;padding:0 10px;border:0;border-radius:12px;background:#ffffff14;font-size:15px;font-weight:600}
+.mz-kd>:last-child{justify-self:end}
+.mz-kx{width:76px;height:76px;border-radius:50%!important;border:4px solid #fff!important;background:none!important;padding:5px!important;display:grid;place-items:center}
+.mz-kx i{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+.mz-kx:active i{background:var(--mz-y)}
+.mz-kam .mz-wg{background:#0b1a1f}
+.mz-kf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mz-kf img,.mz-kf span{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;max-height:none!important;background:var(--mz-k);display:grid;place-items:center;font-size:13px;color:var(--mz-s)}
+.mz-kb{max-height:150px!important;border-radius:12px;align-self:center}
+.mz-ko{font-family:ui-monospace,monospace;letter-spacing:1px}
+.mz-elle{min-height:40px!important;margin-top:-4px}
+.mz-rf{display:flex;gap:6px;margin-top:6px}
+.mz-rf img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:var(--mz-k2)}
+.mz-fb{background:#000}
+.mz-fbg{flex:1;overflow-y:auto;padding:10px 0 20px;display:flex;flex-direction:column;gap:14px}
+.mz-fbg figure{margin:0}
+.mz-fbg img{width:100%;display:block}
+.mz-fbg figcaption{padding:6px 14px;font-size:14px;color:var(--mz-s)}
 </style></head><body><div id="slm" role="status"></div><script>{const e=document.getElementById('slm'),s=new Date().getHours(),g=s>=5&&s<18,p=document.createElement('p'),i=new Image();let a='',z=0;
 if(navigator.standalone===true&&/iPhone/.test(navigator.userAgent)&&innerWidth<500)document.documentElement.style.setProperty('--h',Math.max(screen.height,screen.width)+'px');
 try{a=(localStorage.s4kim||'').split('|').map(x=>x.trim()).filter(Boolean).join(' ')}catch(x){}
@@ -1097,7 +1128,7 @@ const gns_=innerWidth>=900&&innerWidth>innerHeight*1.15;if(gns_)e.classList.add(
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hwb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce6ee"/></linearGradient><linearGradient id="hwk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c4d0da"/><stop offset="1" stop-color="#8ea1b1"/></linearGradient><linearGradient id="hwm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8df"/><stop offset="1" stop-color="#e9cf8d"/></linearGradient><radialGradient id="hwg" cx=".38" cy=".32"><stop stop-color="#ffeaa3"/><stop offset="1" stop-color="#ffc233"/></radialGradient><radialGradient id="hwh"><stop offset=".45" stop-color="#ffd35c" stop-opacity=".45"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient></defs></svg><div id="hp" class="pn" role="dialog" aria-modal="true" aria-label="Hava Durumu"><header><h1>Hava Durumu</h1><button id="hvk">Kapat</button></header><div id="hvl"></div></div>
 <div id="gp" class="pn" role="dialog" aria-modal="true" aria-label="Genel Durum"><header><h1 id="gh">Genel Durum</h1><button id="gc">Kapat</button></header><div id="gl" class="pl"></div><footer><button id="gg" class="mv" style="width:100%;font-weight:800;min-height:54px;font-size:18px">Genel durumu gönder</button></footer></div>
 <div id="hyp" class="pn" role="dialog" aria-modal="true" aria-label="Hat hat yol"><header><h1 id="hyh">Hat hat yol</h1><button id="hyc">Geri</button></header><div id="hyl" class="pl"></div></div>
-<div id="mzp" class="pn" role="dialog" aria-modal="true" aria-label="Mazot"><header><h1 id="mzh">Mazot</h1><button id="mzk">Kapat</button></header><div id="mzt" role="group" aria-label="Mazot bölümü"><button data-mzs="gir" aria-pressed="true">Giriş</button><button data-mzs="mak" aria-pressed="false">Makineler</button><button data-mzs="rap" aria-pressed="false">Rapor</button></div><div id="mzlis" class="pl"></div><div id="mzw" class="mz-w" role="dialog" aria-modal="true" aria-label="Mazot girişi"></div><div id="mzf" class="mz-fm"></div><div id="mzgs" class="mz-gs" role="status"></div></div>
+<div id="mzp" class="pn" role="dialog" aria-modal="true" aria-label="Mazot"><header><h1 id="mzh">Mazot</h1><button id="mzk">Kapat</button></header><div id="mzt" role="group" aria-label="Mazot bölümü"><button data-mzs="gir" aria-pressed="true">Giriş</button><button data-mzs="mak" aria-pressed="false">Makineler</button><button data-mzs="rap" aria-pressed="false">Rapor</button></div><div id="mzlis" class="pl"></div><div id="mzw" class="mz-w" role="dialog" aria-modal="true" aria-label="Mazot girişi"></div><div id="mzkam" class="mz-w mz-kam" role="dialog" aria-modal="true" aria-label="Makineye mazot ver"></div><div id="mzfb" class="mz-w mz-fb" role="dialog" aria-modal="true" aria-label="Fotoğraflar"></div><div id="mzf" class="mz-fm"></div><div id="mzgs" class="mz-gs" role="status"></div></div>
 <div id="ep" class="pn" role="dialog" aria-modal="true" aria-label="Eksik İmalatlar"><header><h1 id="eh">Eksik İmalatlar</h1><button id="ec">Kapat</button></header><div id="el" class="pl"></div><footer><div class="is2"><button id="eg">Eksikleri gönder</button></div></footer></div>
 <div id="yi" class="or" role="dialog" aria-modal="true" aria-labelledby="yih"><form id="yif" novalidate><h1 id="yih"></h1><p class="km" id="yin"></p><label>Nereden başladı (Km)<input id="yi1" inputmode="text" autocomplete="off"></label><label>Nereye kadar bitti (Km)<input id="yi2" inputmode="text" autocomplete="off" placeholder="Örnek: 0+850"></label><label>ya da yolun bittiği yerin Google Maps koordinatı<input id="yik" inputmode="text" autocomplete="off" placeholder="Örnek: 36.39512, 36.47283"></label><div class="yf-i"><button type="button" id="yiy">Yapıştır</button><button type="button" id="yia">Şu anki konumum</button></div><p id="yig" role="status" style="margin:0" hidden></p><button type="button" id="yit">Sonuna kadar bitti</button><div class="yfb"><p aria-live="polite"><img alt="" hidden><span></span></p><div><button type="button" data-yf="yfk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.600"/></svg>Fotoğraf çek</button><button type="button" data-yf="yfi">Galeriden seç</button></div></div><p id="yis" role="status" style="margin:0;min-height:1.3em"></p><button class="t mv">Kaydet</button><button type="button" id="yiv">Vazgeç</button></form></div><div id="ko" class="or" role="dialog" aria-modal="true" aria-labelledby="koh"><form id="kof" novalidate><h1 id="koh">Konumdan yol gir</h1><p class="km">WhatsApp'tan gelen konumu yapıştır. Hattı ve km'yi program bulur.</p><button type="button" id="kop" class="t mv">Yapıştır</button><label>Konum linki ya da koordinat<textarea id="kom" rows="2" autocomplete="off"></textarea></label><button type="button" id="kob">Şu an durduğum yer</button><div id="kos" role="status"></div><div id="koy" hidden><div class="yfb"><p aria-live="polite"><img alt="" hidden><span></span></p><div><button type="button" data-yf="yfk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.600"/></svg>Fotoğraf çek</button><button type="button" data-yf="yfi">Galeriden seç</button></div></div><p id="koz" role="status"></p></div><button id="kot" class="isr" hidden style="background:#ffd84a;border-color:#ffd84a;color:#111">Yol buraya kadar bitti</button><button type="button" id="kov">Vazgeç</button></form></div><div id="rr" class="or" role="dialog" aria-modal="true" aria-labelledby="rrh"><form onsubmit="return false"><h1 id="rrh"></h1><p id="rrs" role="status" style="margin:0"></p><button type="button" class="t mv" id="rrg" hidden>Raporu gönder ya da kaydet</button><button type="button" id="rrk">Kapat</button></form></div><button id="hbr" aria-live="polite"></button><div id="os" class="or" role="dialog" aria-modal="true" aria-labelledby="osh"><form id="osf" novalidate><h1 id="osh">Ekip şifresi</h1><p class="km">Bir kez yaz, bu telefon hatırlar. Arkadaşların eklediği fotoğraf, yol ve işaretler gelir, seninkiler de onlara gider.</p><label>Şifre<input id="os1" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="70"></label><p id="oss" role="status" style="margin:0;min-height:1.3em"></p><button class="t mv">Bağlan</button><button type="button" id="osv">Sonra</button></form></div><div id="mz" class="or" role="dialog" aria-modal="true" aria-label="Çelik çapı"><form id="mf" novalidate><h1 id="mzb">Çelik çapı</h1><label id="mzl">Çap<input id="m1" maxlength="60" autocomplete="off" list="ml" placeholder="Örnek: Ø100"></label><datalist id="ml"></datalist><p class="km">Bilmiyorsan boş bırak.</p><button class="t mv">Kaydet</button><button type="button" id="mv">Vazgeç</button></form></div>
 <div id="bp" class="pn" role="dialog" aria-modal="true" aria-label="Yapılacak İş Programı"><header><h1 id="bt">Yapılacak İş Programı</h1><button id="bk">Kapat</button></header><div id="bl" class="pl"></div><footer><div class="ys-t"><button id="bgy"><span id="bgt">Listeyi gönder</span></button><button id="bgg">Gantt grafiği al</button></div></footer></div>
@@ -1142,7 +1173,7 @@ const sny=()=>{const s=document.documentElement.style,o=navigator.standalone===t
 const m=L.map('m',{zoomControl:false,maxZoom:20,minZoom:6,zoomSnap:.25,preferCanvas:true,rotate:true,touchRotate:true,touchPitch:true,rotateControl:false,pitchDrag:true,shiftKeyRotate:true,pitchMaxDistance:2.2});
 // döndürme ve eğme: --br haritanın açısı, simgelerdeki oklar onunla döner. Pusula tek dokunuşta kuzeye ve düze alır
 const BR=()=>m.getBearing?.()||0,EGM=55;{const f=m._setPitchAndBearing;m._setPitchAndBearing=function(p,...a){return f.call(this,Math.max(0,Math.min(EGM,p)),...a)};
- const g=m._getBoundsCenterZoom;m._getBoundsCenterZoom=function(b,o){if(!BR())return g.call(this,b,o);o=o||{};b=b.getBounds?b.getBounds():L.latLngBounds(b);const p=L.point(o.paddingTopLeft||o.padding||[0,0]),q=L.point(o.paddingBottomRight||o.padding||[0,0]);let z=this.getBoundsZoom(b,false,p.add(q));z=typeof o.maxZoom==='number'?Math.min(o.maxZoom,z):z;if(z===Infinity)return{center:b.getCenter(),zoom:z};const d=q.subtract(p).divideBy(2),a=BR()*Math.PI/180,e=L.point(d.x*Math.cos(a)+d.y*Math.sin(a),-d.x*Math.sin(a)+d.y*Math.cos(a));return{center:this.unproject(this.project(b.getSouthWest(),z).add(this.project(b.getNorthEast(),z)).divideBy(2).add(e),z),zoom:z}}}m.attributionControl.setPrefix('<b>Sürüm 2.75</b>');addEventListener('resize',()=>{sny();m.invalidateSize()});addEventListener('focusout',()=>setTimeout(kilit,120));addEventListener('pageshow',()=>{sny();m.invalidateSize()});
+ const g=m._getBoundsCenterZoom;m._getBoundsCenterZoom=function(b,o){if(!BR())return g.call(this,b,o);o=o||{};b=b.getBounds?b.getBounds():L.latLngBounds(b);const p=L.point(o.paddingTopLeft||o.padding||[0,0]),q=L.point(o.paddingBottomRight||o.padding||[0,0]);let z=this.getBoundsZoom(b,false,p.add(q));z=typeof o.maxZoom==='number'?Math.min(o.maxZoom,z):z;if(z===Infinity)return{center:b.getCenter(),zoom:z};const d=q.subtract(p).divideBy(2),a=BR()*Math.PI/180,e=L.point(d.x*Math.cos(a)+d.y*Math.sin(a),-d.x*Math.sin(a)+d.y*Math.cos(a));return{center:this.unproject(this.project(b.getSouthWest(),z).add(this.project(b.getNorthEast(),z)).divideBy(2).add(e),z),zoom:z}}}m.attributionControl.setPrefix('<b>Sürüm 2.76</b>');addEventListener('resize',()=>{sny();m.invalidateSize()});addEventListener('focusout',()=>setTimeout(kilit,120));addEventListener('pageshow',()=>{sny();m.invalidateSize()});
 const UY='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer';
 // alt haritalar. NASA görüntüsü kaba olduğundan altında Maxar durur
 const MX=()=>[KAT(UY+'/tile/{z}/{y}/{x}',{maxNativeZoom:17,maxZoom:20,attribution:'<span id="ut"></span>Esri, Maxar, Earthstar Geographics',zIndex:1}),KAT(UY+'/tile/{z}/{y}/{x}?blankTile=false',{minZoom:18,maxNativeZoom:19,maxZoom:20,zIndex:2})];
@@ -2367,7 +2398,7 @@ rgun=q=>{const ki=(w,t)=>[w&&es(w),t].filter(Boolean).join(', '),yg=(l,ad)=>{con
 function rciz(){const{L,ta}=rapor(),[b,e]=sayi(),E=$('rl'),sc=E.scrollTop,bg=gunA(Date.now()),q=L.find(z=>z.g===bg),G=L.filter(z=>z.g!==bg),od=OS&&bdr()!=='sor',o=`<div class="ys-o${od?' sk':''}">${odur()}</div>`;
  $('rgb').innerHTML=rgm?'Bugün':'Geçmiş<i class="ek-ok"></i>';$('rh').textContent=rgm?'Geçmiş İşler':'Yapılmış İşler';$('ysd').hidden=rgm;
  E.innerHTML=(rgm?`<p class="ek-p">Toplam <b>${tm3(b)}</b> yapı bitti, <b>${tm3(e)}</b> kaldı. Yapılan yol <b>${YT()}</b>.</p>${G.map(z=>{const a=rga.has(z.g),d=new Date(z.g+'T12:00');return`<div class="pg-k${a?' pac':''}"><button class="pg-b" data-a="${z.g}" aria-expanded="${a}"><span class="ys-g"><b>${d.getDate()}</b><small>${d.toLocaleDateString('tr-TR',{month:'short'})}</small></span><span class="pg-n"><b>${d.toLocaleDateString('tr-TR',{weekday:'long'})}</b><small>${rsay(z).map(k=>k.join(' ')).join(', ')||es(z.s[0]?.[0]||'')}</small></span><i></i></button>${a?`<div class="ys-i">${rgun(z)}<button class="ys-p" data-gr="${z.g}">Bu günün raporu (PDF)</button></div>`:''}</div>`}).join('')||'<p class="ek-p">Geçmiş kayıt yok.</p>'}${ta.length?`<h2 class="ek-h">Tarihi kayıtlı değil<span>${ta.length} yapı</span></h2><div class="ek-k">${hatla(ta.map(y=>({y}))).map(([h,v])=>rsat('✓',`${h} <i>${v}</i>`,'')).join('')}</div>`:''}`
- :`${od?'':o}<div class="ys-b"><h2>Bugün</h2><p>${pgy(bg)}</p></div>${rgun(q||{g:bg,s:[],b:[],a:[],x:[],n:[],su:[],p:[],f:[],y:[],mz:[]})}${od?o:''}${KIM?`<div class="ys-a"><p>Adın: <b>${es(kimAd())}</b>. Sürüm 2.75</p><button id="kd">Değiştir</button></div>${gvn()?.y?`<div style="margin:0 16px"><button class="gv-e" id="kde">Ekip ve görevler${gvbn?`, ${gvbn} onay bekliyor`:''}</button></div>`:''}`:''}`);
+ :`${od?'':o}<div class="ys-b"><h2>Bugün</h2><p>${pgy(bg)}</p></div>${rgun(q||{g:bg,s:[],b:[],a:[],x:[],n:[],su:[],p:[],f:[],y:[],mz:[]})}${od?o:''}${KIM?`<div class="ys-a"><p>Adın: <b>${es(kimAd())}</b>. Sürüm 2.76</p><button id="kd">Değiştir</button></div>${gvn()?.y?`<div style="margin:0 16px"><button class="gv-e" id="kde">Ekip ve görevler${gvbn?`, ${gvbn} onay bekliyor`:''}</button></div>`:''}`:''}`);
  E.scrollTop=sc;if($('obt'))$('obt').onclick=()=>OS?bac_($('obt')):oac();fbag(E);const f=(s,g)=>E.querySelectorAll(s).forEach(d=>d.onclick=()=>g(d));f('[data-gr]',d=>kimle(()=>rac(d.dataset.gr)));f('[data-g]',d=>fgon(FO.filter(f=>gunA(f.t)===d.dataset.g&&fyl(f)===(d.dataset.gk==='y')),d));f('[data-isk]',d=>{const[c,g]=d.dataset.isk.split('|');isk[g]=c;rciz();E.querySelector(`[data-isk="${c}|${g}"]`)?.focus({preventScroll:true})});if($('kde'))$('kde').onclick=ykac;if($('kd'))$('kd').onclick=()=>kimSor(rciz);
  f('[data-a]',d=>{const g=d.dataset.a;rga.has(g)?rga.delete(g):rga.add(g);rciz();E.querySelector(`[data-a="${g}"]`).focus({preventScroll:true})});
  f('[data-i]',d=>{if(d.textContent!=='Emin misin?'){d.textContent='Emin misin?';return}osil(kid('n',KY.n[+d.dataset.i]));KY.n.splice(+d.dataset.i,1);kyaz();rciz()})}
@@ -2686,17 +2717,17 @@ let mzW=null,mzMQ='',mzMG='';
 function mzAc(){if(!mzRol())return;mzTohum();mzAy||(mzAy=mzGun().slice(0,7));if(mzRol()==='s')mzSek='gir';mzW=null;mzMk=null;$('mzw').classList.remove('ac');mzciz();$('mzp').classList.add('ac');$('mzlis').scrollTop=0;$('mzk').focus()}
 function mzciz(){const L=$('mzlis');if(!L)return;mzTohum();const sc=L.scrollTop,s=mzRol()==='s';if(s)mzSek='gir';document.querySelectorAll('#mzt [data-mzs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mzs===mzSek));
  L.innerHTML=mzMk?mzMakineE(mzMk):mzSek==='gir'?mzGirE():mzSek==='mak'?mzMakE():mzRapE();$('mzh').textContent=mzMk?'Makine':'Mazot';$('mzt').hidden=!!mzMk||s;L.scrollTop=sc;
- if(!mzMk&&mzSek==='mak')mzMLc();L.querySelectorAll('img[data-mzr]').forEach(i=>mzResim(i.dataset.mzr,i))}
+ if(!mzMk&&mzSek==='mak')mzMLc();L.querySelectorAll('img[data-mzr]').forEach(i=>mzResim(i.dataset.mzr,i));L.querySelectorAll('img[data-mzkf]').forEach(i=>{const[a,n]=i.dataset.mzkf.split('|');mzKFoto(a,+n,i)})}
 // bir kayıt satırı: solda litre, ortada makine ve sayaç, altta uyarı
 function mzSatir(z,M,H){const m=M.get(z[3]),t=z[1],o=H&&H.A[z[3]]?.l.find(o=>o.z===z),d=mzDuz(z),sy=mzS(t==='vr'?z[5]:z[7]);
  const ad=t==='td'?'Tanka dolum':t==='tc'?'Tank ölçüldü':es(mzKod(m)),
  alt=t==='td'?[z[5],mzS(z[4])?`${mzN(mzS(z[4]),2)} TL/lt`:''].filter(Boolean).map(es).join(' · '):t==='tc'?(z[4]?es(z[4]):'Çubukla ölçüm'):[sy?`${m?.[6]==='k'?'Km':'Saat'} ${mzN(sy)}`:'',t==='vr'&&z[7]?'Alan '+z[7]:'',t==='is'?`İstasyon${z[6]?' '+z[6]:''}`:''].filter(Boolean).map(es).join(' · ');
- return`<${d?`button data-mzd="${es(mzKid(z))}"`:'div'} class="mz-r mz-r-${t}${o?.u?' mz-ru':''}"><span class="mz-rl">${mzN(mzS(z[t==='vr'||t==='is'?4:3]))}<small>lt</small></span><span class="mz-rm"><b>${ad}</b>${alt?`<small>${alt}</small>`:''}${o?.o!=null?`<small class="mz-rs">${mzN(o.o,1)} ${mzBir(m)}</small>`:''}${o?.u?`<small class="mz-rw">${es(o.u)}</small>`:''}</span>${d?'<span class="mz-rc" aria-hidden="true">›</span>':''}</${d?'button':'div'}>`}
+ return`<${d?`button data-mzd="${es(mzKid(z))}"`:'div'} class="mz-r mz-r-${t}${o?.u?' mz-ru':''}"><span class="mz-rl">${mzN(mzS(z[t==='vr'||t==='is'?4:3]))}<small>lt</small></span><span class="mz-rm"><b>${ad}</b>${alt?`<small>${alt}</small>`:''}${o?.o!=null?`<small class="mz-rs">${mzN(o.o,1)} ${mzBir(m)}</small>`:''}${o?.u?`<small class="mz-rw">${es(o.u)}</small>`:''}${mzMeta(z)?.u?.length?`<small class="mz-rw">${mzMeta(z).u.map(es).join(' · ')}</small>`:''}${mzMeta(z)&&mzRol()==='m'?`<span class="mz-rf">${[1,2,3].filter(n=>mzMeta(z).f?.[n-1]).map(n=>`<img data-mzkf="${es(mzFid(z))}|${n}" alt="${['Plaka','Sayaç','Tanker sayacı'][n-1]} fotoğrafı" hidden>`).join('')}</span>`:''}</span>${d?'<span class="mz-rc" aria-hidden="true">›</span>':''}</${d?'button':'div'}>`}
 function mzTankE(T){return`<div class="mz-tk"><span class="mz-ti">${mzIk.tc}</span><span class="mz-tm">${T.b==null?'<b>Tank ölçülmedi</b><small>İlk ölçüm başlangıç sayılır</small>':`<b>Tankta ${mzN(T.b)} lt</b><small>Hesaba göre. Son ölçüm ${mzOnce(T.ol.z[2])}${T.ol.f!=null&&T.ol.f?`, fark ${T.ol.f>0?'+':''}${mzN(T.ol.f)} lt`:''}</small>`}</span><button data-mzw="tc">Ölç</button></div>`}
 function mzGirE(){const M=mzMak(),H=mzHesap(),T=mzTank(),bg=mzGun(),s=mzRol()==='s',
  l=mzL().filter(z=>z[1]!=='mk'&&(!s||mzBen(z))).sort(mzSir),bu=l.filter(z=>z[2]===bg&&(z[1]==='vr'||z[1]==='is')),ess=s?l.filter(z=>z[2]>=mzGun(Date.now()-14*864e5)):l.slice(0,80),gun={};
  for(const z of ess)(gun[z[2]]??=[]).push(z);
- return`<button class="mz-ana" data-mzw="vr">${mzIk.vr}<span>Makineye mazot ver<small>Tanktan, tankerle</small></span></button>
+ return`<button class="mz-ana" data-mzw="vr">${mzIk.vr}<span>Makineye mazot ver<small>Üç fotoğraf: plaka, sayaç, tanker</small></span></button><button class="mz-wl mz-elle" data-mzw="vre">Kamerasız, elle gir</button>
  <div class="mz-iki"><button data-mzw="is">${mzIk.is}<span>İstasyondan aldım<small>Fişi fotoğrafla</small></span></button><button data-mzw="td">${mzIk.td}<span>Tanka mazot geldi<small>Dolum</small></span></button></div>
  ${mzTankE(T)}
  ${bu.length?`<p class="mz-bg"><b>${mzN(bu.reduce((a,z)=>a+mzS(z[4]),0))} lt</b> bugün ${new Set(bu.map(z=>z[3])).size} makineye verildi</p>`:''}
@@ -2799,7 +2830,7 @@ function mzWKapat(){mzW=null;$('mzw').classList.remove('ac');$('mzw').innerHTML=
 function mzWKaydet(){const W=mzW,t=W.t,M=mzMak(),m=M.get(W.mid),ad=kimAd(),eski=W.z,g=W.g||mzGun(),lt=mzS(W.lt),n=s=>String(s||'').trim().slice(0,120),h=s=>{const e=$('mzwh');if(e)e.textContent=s;return 0};
  if(g>mzGun())return h('Gün ileri bir tarih olamaz.');
  let z;if(t==='vr'||t==='is'){if(!m)return h('Makineyi seç.');const sy=W.yok?0:mzS(W.sy);
-  z=t==='vr'?[Date.now(),'vr',g,W.mid,lt,sy,n(W.ve)||ad,n(W.al),m[9]||'',n(W.no),ad]:[Date.now(),'is',g,W.mid,lt,mzS(W.tu),n(W.ist),sy,W.foto||(eski&&eski[8])?1:0,n(W.no),ad]}
+  const me=mzMeta(eski);z=t==='vr'?[Date.now(),'vr',g,W.mid,lt,sy,n(W.ve)||ad,n(W.al),m[9]||'',n(W.no),...(me?[{...me,r:mzFid(eski),u:[...new Set([...(me.u||[]),'Sonradan düzeltildi'])]}]:[]),ad]:[Date.now(),'is',g,W.mid,lt,mzS(W.tu),n(W.ist),sy,W.foto||(eski&&eski[8])?1:0,n(W.no),ad]}
  else if(t==='td')z=[Date.now(),'td',g,lt,mzS(W.fy),n(W.te),n(W.be),n(W.no),ad];
  else z=[Date.now(),'tc',g,lt,n(W.no),ad];
  kimle(async()=>{const ei=eski&&mzKid(eski);mzL().push(z);const id=mzKid(z);
@@ -2840,7 +2871,7 @@ function mzExcel(a){const r=mzAylik(a),M=mzMak(),L=mzL().filter(z=>z[1]!=='mk'&&
  for(const s of r.sat)oz.push([s.m?.[3]||'',s.m?.[4]||'Silinmiş makine',s.m?.[5]||'',MZS[s.m?.[6]]||'',s.vr,s.is,s.vr+s.is,s.d||'',s.o||'',s.o?mzBir(s.m):'',s.tut,s.u.join(' | ')]);
  oz.push(['TOPLAM','','','',r.vr,r.is,r.vr+r.is,'','','',r.sat.reduce((p,s)=>p+s.tut,0),'']);oz.push([]);oz.push(['Tanka gelen lt',r.td]);oz.push(['Tanka gelen tutar TL',r.tt]);oz.push(['Tanktan verilen için birim fiyat',r.fy]);
  const H=mzHesap(),vs=[['Gün','Tür','Makine','Plaka / kod','Litre','Sayaç','Sarfiyat','Birim','Tutar TL','İstasyon','Veren','Alan','Not','Giren','Kontrol']];
- for(const z of L)if(z[1]==='vr'||z[1]==='is'){const m=M.get(z[3]),o=H.A[z[3]]?.l.find(o=>o.z===z);vs.push([mzGA(z[2]),z[1]==='vr'?'Tanktan':'İstasyon',m?.[4]||'',m?.[5]||'',mzS(z[4]),mzS(z[1]==='vr'?z[5]:z[7])||'',o?.o||'',o?.o?mzBir(m):'',z[1]==='is'?mzS(z[5]):'',z[1]==='is'?z[6]:'',z[1]==='vr'?z[6]:'',z[1]==='vr'?z[7]:'',z[9],z[10],o?.u||''])}
+ for(const z of L)if(z[1]==='vr'||z[1]==='is'){const m=M.get(z[3]),o=H.A[z[3]]?.l.find(o=>o.z===z);vs.push([mzGA(z[2]),z[1]==='vr'?'Tanktan':'İstasyon',m?.[4]||'',m?.[5]||'',mzS(z[4]),mzS(z[1]==='vr'?z[5]:z[7])||'',o?.o||'',o?.o?mzBir(m):'',z[1]==='is'?mzS(z[5]):'',z[1]==='is'?z[6]:'',z[1]==='vr'?z[6]:'',z[1]==='vr'?z[7]:'',z[9],z.at(-1),[o?.u,...(mzMeta(z)?.u||[])].filter(Boolean).join(' | ')])}
  const tk=[['Gün','Tür','Litre','Birim fiyat','Tutar TL','Tedarikçi','Belge no','Hesaba göre','Fark','Not','Giren']],T=mzTank();
  for(const z of L)if(z[1]==='td')tk.push([mzGA(z[2]),'Dolum',mzS(z[3]),mzS(z[4])||'',mzS(z[3])*mzS(z[4])||'',z[5],z[6],'','',z[7],z[8]]);else if(z[1]==='tc'){const o=T.o.find(o=>o.z===z);tk.push([mzGA(z[2]),'Ölçüm',mzS(z[3]),'','','','',o?.h??'',o?.f??'',z[4],z[5]])}
  return mzXlsx([['Aylık özet',oz,[13,30,14,10,11,11,11,11,10,10,12,50]],['Verişler',vs,[11,10,28,14,9,10,9,10,10,14,16,16,20,16,40]],['Tank',tk,[11,9,10,11,12,18,12,12,10,20,16]]])}
@@ -2849,10 +2880,10 @@ async function mzIndir(a){const b=mzExcel(a),ad=`Mazot ${mzAyA(a)}.xlsx`,f=new F
  const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=ad;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 // ---- düğmeler
 $('mzdug').onclick=()=>kimle(mzAc);
-$('mzk').onclick=()=>{if(mzW)return mzWKapat();if(mzMk){mzMk=null;mzciz();return}$('mzp').classList.remove('ac');$('mzf').classList.remove('ac');$('mzdug').focus()};
+$('mzk').onclick=()=>{if(mzK)return mzKKapat();if($('mzfb').classList.contains('ac'))return mzFBK();if(mzW)return mzWKapat();if(mzMk){mzMk=null;mzciz();return}$('mzp').classList.remove('ac');$('mzf').classList.remove('ac');$('mzdug').focus()};
 $('mzt').onclick=e=>{const b=e.target.closest('[data-mzs]');if(!b)return;mzSek=b.dataset.mzs;mzciz();$('mzlis').scrollTop=0};
-$('mzlis').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.mzw)return mzWAc(d.mzw,null,d.mzwm);if(d.mzm){mzMk=d.mzm;mzciz();$('mzlis').scrollTop=0;return}if(d.mzg){mzMk=null;mzSek='mak';mzciz();return}if(d.mzy)return mzMForm(d.mzy);
+$('mzlis').onclick=e=>{const fi=e.target.closest('img[data-mzkf]');if(fi&&!fi.hidden){e.stopPropagation();return mzFB(fi)}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.mzw==='vr')return mzKAc(d.mzwm);if(d.mzw==='vre')return mzWAc('vr',null,d.mzwm);if(d.mzw)return mzWAc(d.mzw,null,d.mzwm);if(d.mzm){mzMk=d.mzm;mzciz();$('mzlis').scrollTop=0;return}if(d.mzg){mzMk=null;mzSek='mak';mzciz();return}if(d.mzy)return mzMForm(d.mzy);
  if(d.mzd){const z=mzL().find(z=>mzKid(z)===d.mzd);if(z&&mzDuz(z))mzWAc(z[1],z);return}
  if(d.mzmg!=null){mzMG=d.mzmg;mzciz();return}if(d.mzay){mzAy=d.mzay;mzciz();return}if(b.id==='mzx')mzIndir(mzAy)};
 $('mzlis').oninput=e=>{if(e.target.id==='mzmq'){mzMQ=e.target.value;mzMLc()}};
@@ -2865,5 +2896,199 @@ $('mzw').onclick=e=>{const b=e.target.closest('button');if(!b||!mzW)return;const
 $('mzw').onkeydown=e=>{if(!mzW||mzW.ok)return;const ad=mzWAdim();
  if((ad==='say'||ad==='lt')&&!e.target.closest('input')){if(/^\d$/.test(e.key)||e.key===','||e.key==='.'||e.key==='Backspace'){e.preventDefault();mzWTus(e.key==='.'?',':e.key==='Backspace'?'⌫':e.key)}else if(e.key==='Enter'){e.preventDefault();mzWIleri()}}
  else if(e.key==='Enter'&&e.target.id==='mzwq'){e.preventDefault();$('mzwl')?.querySelector('[data-mzwq]')?.click()}};
+// ---- okuma: kameradaki çerçevenin içi telefonda okunur. Okuyucu ocr/ klasöründen bir kez iner, sonra internetsiz çalışır
+let mzTw=null;
+function mzTes(){if(mzTw)return mzTw;const b=new URL('ocr/',location.href).href;
+ return mzTw=(window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=b+'tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}))
+  .then(()=>Tesseract.createWorker('eng',1,{workerPath:b+'worker.min.js',corePath:b,langPath:b,workerBlobURL:false}))
+  .catch(e=>{mzTw=null;throw e})}
+// r: kaynaktaki dikdörtgen [x,y,w,h] piksel. Gri, büyütülmüş, eşiklenmiş; yazı siyah, zemin beyaz. Plakanın mavi TR şeridi beyaz sayılır
+function mzHazir(src,r,hy=84,ters=null,kal=0){const[x,y,w,h]=r,o=hy/h,c=document.createElement('canvas'),P=12;c.width=Math.round(w*o)+P*2;c.height=hy+P*2;const g=c.getContext('2d',{willReadFrequently:true});
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(src,x,y,w,h,P,P,c.width-P*2,hy);
+ const d=g.getImageData(P,P,c.width-P*2,hy),a=d.data,n=a.length/4,v=new Uint8Array(n),his=new Array(256).fill(0);
+ for(let i=0;i<n;i++){const R=a[i*4],G=a[i*4+1],B=a[i*4+2];let l=(R*299+G*587+B*114)/1000;if(B>R+45&&B>G+25)l=-1;v[i]=l<0?255:l;if(l>=0)his[v[i]]++}
+ let t=0,s=0,S=0,wB=0,mx=-1,th=128;for(let i=0;i<256;i++){t+=his[i];S+=i*his[i]}let sB=0;for(let i=0;i<256;i++){wB+=his[i];if(!wB)continue;const wF=t-wB;if(!wF)break;sB+=i*his[i];const mb=sB/wB,mf=(S-sB)/wF,b=wB*wF*(mb-mf)**2;if(b>mx){mx=b;th=i}}
+ if(ters==null){let kara=0;for(let i=0;i<n;i++)if(v[i]<=th)kara++;ters=kara>n/2}
+ const W=c.width-P*2,q=new Uint8Array(n);for(let i=0;i<n;i++)q[i]=(v[i]<=th)!==ters?1:0;
+ // kenara değen büyük lekeler (göstergenin çerçevesi, plakanın kenarı, arka plan) silinir
+ {const L=new Int32Array(n).fill(-1),st=[];for(let i=0;i<n;i++){if(!q[i]||L[i]>=0)continue;let x0=1e9,x1=-1,y0=1e9,y1=-1,ke=0,say=0;const ic=[];st.push(i);L[i]=i;
+  while(st.length){const j=st.pop(),xx=j%W,yy=(j/W)|0;ic.push(j);say++;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;if(!xx||!yy||xx===W-1||yy===hy-1)ke=1;
+   for(const k of[j-1,j+1,j-W,j+W]){if(k<0||k>=n||(k===j-1&&xx===0)||(k===j+1&&xx===W-1))continue;if(q[k]&&L[k]<0){L[k]=i;st.push(k)}}}
+  if((ke&&(y1-y0>hy*.85||x1-x0>W*.35))||(y1-y0>hy*.97)||say<4)for(const j of ic)q[j]=0}}
+ // kalınlaştır: yedi parçalı göstergelerde parçalar birleşsin
+ let z=q;if(kal){z=new Uint8Array(n);for(let yy=0;yy<hy;yy++)for(let xx=0;xx<W;xx++){let b=0;for(let dy=-kal;dy<=kal&&!b;dy++)for(let dx=-kal;dx<=kal;dx++){const X=xx+dx,Y=yy+dy;if(X>=0&&Y>=0&&X<W&&Y<hy&&q[Y*W+X]){b=1;break}}z[yy*W+xx]=b}}
+ for(let i=0;i<n;i++){const k=z[i]?0:255;a[i*4]=a[i*4+1]=a[i*4+2]=k;a[i*4+3]=255}
+ g.putImageData(d,P,P);c._q=z;c._w=W;c._h=hy;return c}
+// t: 'p' plaka ya da makine kodu, 'r' rakam
+// yedi parçalı gösterge (dijital km, saat, sayaç): her rakamın yedi parçasına bakılır
+const MZ7={'1111110':'0','0110000':'1','1101101':'2','1111001':'3','0110011':'4','1011011':'5','1011111':'6','0011111':'6','1110000':'7','1110010':'7','1111111':'8','1111011':'9','1110011':'9'};
+function mz7(c){const q=c._q,W=c._w,H=c._h;if(!q)return'';const col=new Array(W).fill(0);for(let x=0;x<W;x++)for(let y=0;y<H;y++)col[x]+=q[y*W+x];
+ const gr=[];let x=0;while(x<W){if(!col[x]){x++;continue}let a=x;while(x<W&&col[x])x++;const o=gr.at(-1);if(o&&a-o[1]<H*.025)o[1]=x;else gr.push([a,x])}
+ const kut=gr.map(([a,b])=>{let y0=H,y1=-1;for(let y=0;y<H;y++)for(let xx=a;xx<b;xx++)if(q[y*W+xx]){if(y<y0)y0=y;if(y>y1)y1=y;break}return{a,b,y0,y1}}).filter(k=>k.y1>=0);
+ if(!kut.length)return'';const mh=Math.max(...kut.map(k=>k.y1-k.y0));let o='';
+ for(const k of kut){const h=k.y1-k.y0,w=k.b-k.a;if(h<mh*.35){if(h<mh*.25&&k.y1>H*.6&&o&&!o.includes('.'))o+='.';continue}if(h<mh*.7)return'';if(w<h*.32){o+='1';continue}
+  const z=(x0,x1,y0,y1)=>{let s=0,n=0;for(let y=Math.round(k.y0+y0*h);y<Math.round(k.y0+y1*h);y++)for(let xx=Math.round(k.a+x0*w);xx<Math.round(k.a+x1*w);xx++){n++;s+=q[y*W+xx]}return n?s/n:0},
+  b=[z(.35,.65,0,.16),z(.7,1,.22,.38),z(.7,1,.62,.78),z(.35,.65,.84,1),z(0,.3,.62,.78),z(0,.3,.22,.38),z(.35,.65,.42,.58)].map(v=>v>.3?1:0).join(''),d=MZ7[b];if(!d)return'';o+=d}
+ return o}
+// birkaç hazırlıkla okunur (koyu ya da açık yazı, rakamda ayrıca kalınlaştırma ve boy); aynı sonucu veren hazırlık sayısı ve güven birlikte tartılır
+async function mzOku(src,r,t){const w=await mzTes(),G=new Map();
+ await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:t==='r'?'0123456789.,':'ABCDEFGHIJKLMNOPRSTUVYZÇĞİÖŞÜ0123456789-',user_defined_dpi:'300'});
+ const V=t==='r'?[[84,0,0],[84,1,0],[84,0,2],[84,1,2],[64,0,1],[64,1,1],[100,0,3],[100,1,3]]:[[84,0,0],[84,1,0],[64,0,0],[64,1,0]];
+ for(const[hy,ters,kal]of V){const c=mzHazir(src,r,hy,!!ters,kal),{data}=await w.recognize(c),m=String(data.text||'').replace(/\s+/g,' ').trim(),a=t==='r'?m.replace(/[^\d]/g,''):m.replace(/[^A-Z0-9ÇĞİÖŞÜ]/g,'');
+  if(t==='r'&&!kal){const s7=mz7(c);if(s7.replace('.','').length>=2){const a7=s7.replace(/\D/g,''),g7=G.get(a7)||G.set(a7,{m:s7,n:0,c:0,k:c}).get(a7);g7.n+=2;g7.s=1;g7.c=Math.max(g7.c,60)}}
+  if(a.length<(t==='r'?2:3))continue;const g=G.get(a)||G.set(a,{m,n:0,c:0,k:c}).get(a);g.n++;if(data.confidence>g.c){g.c=data.confidence;g.m=m;g.k=c}}
+
+ const l=[...G].map(([a,g])=>({a,m:g.m,n:g.n,c:Math.round(g.c),s:g.s||0,p:g.n*25+g.c+a.length*3,k:g.k})).sort((x,y)=>y.p-x.p);
+ return{...(l[0]||{a:'',m:'',n:0,c:0}),l}}
+// ---- üç fotoğrafla veriş: Mazot ver'e basınca kamera açılır. 1 plaka ya da makinenin üstünde yazan kod, 2 km ya da çalışma saati, 3 tanker sayacı.
+// Sistem okur: makineyi bulur, sayacı ve litreyi yazar. Şoför yalnız çeker; emin olunamayanı dokunarak seçer
+// fotoğraflı vr kaydında not ile kim arasında bilgi durur:
+//  {f:[plaka,sayaç,litre fotoğrafı 1|0], p:okunan yazı, e:'o' okundu|'l' listeden seçildi, k:[konum [enlem,boylam,doğruluk]|0 ×3], d:plaka ile sayaç fotoğrafı arası metre,
+//   s:'o' okundu|'e' elle|'y' sayaç yok, l:'o'|'e', t:tanker sayacının toplamı, u:[uyarılar], r:fotoğrafların bağlı olduğu ilk kayıt (kayıt düzeltilince)}
+// ay [zaman,'ay',{sy:'s' sayaç her verişte sıfırlanır|'t' toplam gösterir},kim]   mazot ayarları, en yenisi geçerli
+const mzMeta=z=>z&&z[1]==='vr'&&z.length>11&&z[10]&&typeof z[10]==='object'?z[10]:null,
+mzFk=(id,n)=>n?id+'#'+n:id,
+mzFid=z=>mzMeta(z)?.r||mzKid(z),
+mzAyar=()=>{let a=null;for(const z of mzL())if(z[1]==='ay'&&(!a||z[0]>a[0]))a=z;return a&&typeof a[2]==='object'?a[2]:{}},
+mzNorm=s=>String(s||'').toLocaleUpperCase('tr').replace(/[ÇĞİÖŞÜ]/g,c=>'CGIOSU'['ÇĞİÖŞÜ'.indexOf(c)]).replace(/[^A-Z0-9]/g,''),
+MZBZ=new Set(['O0','0O','I1','1I','B8','8B','S5','5S','Z2','2Z','G6','6G','D0','0D','T7','7T','A4','4A','U0','0U']);
+// harf harf fark; kamerada sık karışan harf ve rakam (O-0, I-1, B-8...) yarım fark sayılır
+function mzLev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);
+ for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:MZBZ.has(a[i-1]+b[j-1])?.4:1;q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+c)}p=q}return p[n]}
+// makinenin üstünde okunabilecek yazılar: plaka ya da kod, bir de şoförün daha önce listeden seçtiği okumalar
+function mzAnah(){const A=new Map();for(const m of mzMak().values())if(m[10])A.set(m[2],new Set([mzNorm(m[5])].filter(s=>s.length>=3)));
+ for(const z of mzL()){const me=mzMeta(z);if(me&&me.e==='l'&&me.p&&A.has(z[3])&&String(me.p).length>=3)A.get(z[3]).add(String(me.p))}return A}
+function mzEsle(a){if(!a||a.length<3)return[];const M=mzMak(),o=[];
+ for(const[mid,ks]of mzAnah()){let d=99;for(const k of ks){d=Math.min(d,a.includes(k)?0:mzLev(a,k),a.length>k.length?mzLev(a.slice(1),k)+.3:99,a.length>k.length?mzLev(a.slice(0,-1),k)+.3:99)}if(d<99)o.push({m:M.get(mid),d})}
+ return o.sort((x,y)=>x.d-y.d)}
+const mzTamam=(l,a)=>{const b=l[0];if(!b)return false;const s=l.find(x=>x.m[2]!==b.m[2]&&mzNorm(x.m[5])!==mzNorm(b.m[5])),e=l.find(x=>x!==b&&mzNorm(x.m[5])===mzNorm(b.m[5])&&x.d===b.d);return!e&&b.d<=(a.length>=6?1.2:.5)&&(!s||s.d-b.d>=.9)};
+// sayaç adayları: önceki okumadan geri gidemez, günde en çok 1.500 km ya da 24 saat ilerler. Saatte son hane ondalık olabilir
+function mzSayAday(l,m){const son=mzSonS(m[2]),k=m[6]==='k',gun=son?Math.max(0,(new Date(mzGun())-new Date(son.g))/864e5):0,lim=(k?1500:24)*(gun+1),o=[];
+ for(const c of l||[]){const a=c.a.replace(/^0+(?=\d)/,'');if(!a||a.length>7)continue;for(const[v,ek]of[[+a,0],[+a/10,8]]){if(!(v>0)||(ek&&(k||a.length<3)))continue;let p=c.p-ek;if(son){if(v<son.s||v-son.s>lim)continue;p+=40}o.push({v,p,n:c.n})}}
+ o.sort((x,y)=>y.p-x.p);const s=[];for(const x of o)if(!s.some(y=>y.v===x.v))s.push(x);return{l:s,son}}
+const mzSonT=()=>{let t=null,z0=0;for(const z of mzL()){const me=mzMeta(z);if(me&&me.t>0&&z[0]>z0){z0=z[0];t=me.t}}return t};
+// litre adayları: sayaç her verişte sıfırlanıyorsa okunan litredir, toplam gösteriyorsa önceki toplamdan farktır. Bir makineye 1.500 litreden fazla verilmez
+function mzLtAday(l){const top=mzAyar().sy==='t',sT=top?mzSonT():null,o=[];
+ for(const c of l||[]){const a=c.a.replace(/^0+(?=\d)/,'');if(!a||a.length>8)continue;for(const[v0,ek]of[[+a,0],[+a/10,6],[+a/100,20]]){const v=Math.round(v0*10)/10;if(!(v>0))continue;let lt=v,p=c.p-ek;
+  if(top){if(sT==null){o.push({v,lt:0,t:v,p:p-50,n:c.n});continue}lt=Math.round((v-sT)*10)/10;if(!(lt>0&&lt<=1500))continue;p+=40}else{if(lt>1500)continue;if(lt>800)p-=30}
+  o.push({v:lt,t:top?v:0,p,n:c.n})}}
+ o.sort((x,y)=>y.p-x.p);const s=[];for(const x of o)if(!s.some(y=>y.v===x.v))s.push(x);return{l:s,top,sT}}
+const mzMes=(a,b)=>{if(!a||!b)return null;const R=6371e3,r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.round(Math.sqrt(x*x+y*y)*R)};
+let mzK=null;
+const MZKA={plk:['Plakayı çerçeveye al','Plaka yoksa makinenin üstünde yazan kodu'],say:['Göstergeyi çerçeveye al',''],ltr:['Tankerin sayacını çerçeveye al','Verdiğin litre okunacak']},
+MZKO={plk:4.2,say:2.6,ltr:2.6};
+function mzKAc(mid){if(mzK)return;mzK={ta:Date.now(),a:'plk',ist:mid||'',f:[null,null,null],k:[0,0,0],u:[],g:null,w:null,son:null,ard:0,dur:0,ocr:1,t0:Date.now()};
+ $('mzkam').classList.add('ac');document.documentElement.classList.add('mzkam');mzKciz();
+ if(navigator.geolocation)try{mzK.w=navigator.geolocation.watchPosition(p=>{if(mzK)mzK.g=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy),Date.now()]},()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}catch(e){}
+ try{navigator.geolocation?.getCurrentPosition(p=>{if(mzK)mzK.g=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy),Date.now()]},()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}catch(e){}
+ mzKKam();mzTes().catch(()=>{if(mzK){mzK.ocr=0;mzKciz()}})}
+async function mzKKam(){const K=mzK;try{if(!navigator.mediaDevices?.getUserMedia)throw 0;const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+ if(mzK!==K){st.getTracks().forEach(t=>t.stop());return}K.st=st;K.hata='';mzKciz()}catch(e){if(mzK===K){K.hata='kamera';mzKciz()}}}
+function mzKKapat(){const K=mzK;if(!K)return;K.dur=1;K.st?.getTracks().forEach(t=>t.stop());if(K.w!=null)try{navigator.geolocation.clearWatch(K.w)}catch(e){}for(const f of K.f)if(f?.u)URL.revokeObjectURL(f.u);mzK=null;const E=$('mzkam');E.classList.remove('ac');E.innerHTML='';if(!$('mzfb').classList.contains('ac'))document.documentElement.classList.remove('mzkam');mzciz()}
+// ekrandaki çerçevenin videodaki yeri (video ekranı kaplayacak kadar büyütülüp kırpılıyor)
+function mzKCer(){const v=$('mzkv'),c=$('mzkc'),s=v.getBoundingClientRect(),g=c.getBoundingClientRect(),vw=v.videoWidth,vh=v.videoHeight,o=Math.max(s.width/vw,s.height/vh),ox=(s.width-vw*o)/2,oy=(s.height-vh*o)/2;
+ const x=Math.max(0,(g.left-s.left-ox)/o),y=Math.max(0,(g.top-s.top-oy)/o);return[x,y,Math.min(vw-x,g.width/o),Math.min(vh-y,g.height/o)]}
+function mzKKare(){const v=$('mzkv'),o=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*o);c.height=Math.round(v.videoHeight*o);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+ return new Promise(ok=>c.toBlob(b=>ok({b,c,o}),'image/jpeg',.7))}
+const mzKSira=()=>{const K=mzK;return K.a==='plk'?0:K.a==='say'?1:2},
+mzKDeg=(K,i)=>i===0?(K.mid?mzKod(mzMak().get(K.mid)):''):i===1?(K.s==='y'?'Sayaç yok':K.sv?mzN(K.sv,K.sv%1?1:0):''):K.lv?mzN(K.lv,K.lv%1?1:0)+' lt':'';
+function mzKciz(){const K=mzK,E=$('mzkam');if(!K)return;const M=mzMak(),m=M.get(K.mid),bir=m?.[6]==='k'?'Km':'Saat';
+ if(K.ok){const z=K.ok;E.innerHTML=`<div class="mz-wk"><div class="mz-wt">${mzIk.ok}</div><h2>Kaydedildi</h2><p>${es(mzKod(M.get(z[3])))}, ${mzN(mzS(z[4]),mzS(z[4])%1?1:0)} lt</p><button class="mz-b1 mz-wb" data-mzkx="yine">Sıradaki makine</button><button class="mz-wb" data-mzkx="kapat">Bitti</button></div>`;E.querySelector('.mz-wb')?.focus();return}
+ const adim=['Makine',bir==='Km'?'Km':'Saat','Litre'],ust=`<header class="mz-wu"><button data-mzkx="kapat">Vazgeç</button><h2>Makineye mazot ver</h2><span class="mz-wn" aria-label="Adım">${[0,1,2].map(i=>`<i${i<=(K.a==='son'?3:mzKSira())?' class="ac"':''}></i>`).join('')}</span></header>`;
+ if(K.a==='son'){const sat=(i,et,v,u)=>`<button class="mz-ws" data-mzkd="${i}"><small>${et}</small><b>${es(v||'—')}</b><em>${u?'Düzelt':'Seç'}</em></button>`;
+  E.innerHTML=`${ust}<div class="mz-wg"><div class="mz-kf">${K.f.map((f,i)=>f?`<img src="${f.u}" alt="${adim[i]} fotoğrafı">`:`<span>${i===1&&K.s==='y'?'Sayaç yok':'Fotoğraf yok'}</span>`).join('')}</div>
+   <div class="mz-oz">${sat(0,'Makine',mzKDeg(K,0)+(m&&m[5]?' · '+m[4]:''),K.mid)}${m?.[6]==='y'?'':sat(1,bir,mzKDeg(K,1),K.sv||K.s==='y')}${sat(2,'Litre',mzKDeg(K,2),K.lv)}</div>
+   ${K.u.map(x=>`<p class="mz-wu-a">${es(x)}</p>`).join('')}<p id="mzkh" class="mz-wh" role="alert"></p></div><footer class="mz-wa"><button class="mz-b1 mz-wi" data-mzkx="kaydet">Kaydet</button></footer>`;
+  E.querySelector('.mz-wi')?.focus();return}
+ if(K.a==='sec'){const i=K.si;let g='';
+  if(i===0){const l=(K.ad||[]).filter(x=>x.d<=Math.max(1.5,(K.oa||'').length*.45)).slice(0,6).map(x=>x.m),hep=K.hep?[...M.values()].filter(m=>m[10]).sort((a,b)=>MZG.indexOf(a[3])-MZG.indexOf(b[3])||mzAd(a).localeCompare(mzAd(b),'tr')):[],
+    b=m=>`<button data-mzkm="${es(m[2])}"${m[2]===K.mid?' aria-pressed="true"':''}><b>${es(mzKod(m))}</b><span>${es(mzAlt(m)||m[3])}</span><small>${es(m[3])}</small></button>`;
+   g=`<p class="mz-wsr">${K.oa?`Okunan: <b class="mz-ko">${es(K.oa)}</b>. Hangi makine?`:'Hangi makine?'}</p>${K.oa&&!l.length?'<p class="mz-wip">Listede bu yazıyla makine yok. Bir kez seçersen sonra kendisi tanır.</p>':''}${l.length&&!K.hep?`<div class="mz-tl">${l.map(b).join('')}</div>`:''}
+   ${K.hep?`<div class="mz-tl">${hep.map(b).join('')}</div>`:`<button class="mz-wl" data-mzkx="hep">Tüm makineleri göster</button>`}`}
+  else{const v=K.gir??'',c=(K.ad||[]).slice(0,4);g=`${K.f[i]?`<img class="mz-kb" src="${K.f[i].u}" alt="">`:''}<p class="mz-wsr">${i===1?`${bir} kaç?`:'Kaç litre verdin?'}</p>
+   ${c.length?`<div class="mz-hz">${c.map(x=>`<button data-mzkv="${x.v}">${mzN(x.v,x.v%1?1:0)}</button>`).join('')}</div>`:''}
+   <div class="mz-ek-g"><b>${mzKF(v)}</b><span>${i===1?bir.toLocaleLowerCase('tr'):'lt'}</span></div><p id="mzkh" class="mz-wip"></p>${mzTus().replace(/data-mzwt/g,'data-mzkt')}`}
+  E.innerHTML=`${ust}<div class="mz-wg">${g}</div>${i?`<footer class="mz-wa"><button class="mz-b1 mz-wi" data-mzkx="tamam">Tamam</button></footer>`:''}`;return}
+ const[b1,b2]=MZKA[K.a],adlar={say:`${bir==='Km'?'Km':'Çalışma saati'} göstergesini çerçeveye al`};
+ E.innerHTML=`${ust}<div class="mz-ks"><video id="mzkv" playsinline muted autoplay></video><div class="mz-kp" aria-hidden="true"><div id="mzkc" class="mz-kc" style="aspect-ratio:${MZKO[K.a]}"></div></div>
+  <div class="mz-ki"><b>${es(adlar[K.a]||b1)}</b>${b2?`<small>${es(b2)}</small>`:''}</div><p id="mzko" class="mz-ko2" role="status">${K.hata==='kamera'?'Kamera açılamadı. Telefonun ayarlarından bu siteye kamera izni ver.':!K.ocr?'Okuyucu inemedi. Çek, sonra dokunarak seç.':K.not||'Okunuyor…'}</p></div>
+  <footer class="mz-kd">${K.hata==='kamera'?'<button data-mzkx="elle">Elle gir</button>':K.a==='plk'?'<button data-mzkx="liste">Listeden seç</button>':K.a==='say'?'<button data-mzkx="yok">Sayaç yok</button>':'<span></span>'}<button class="mz-kx" data-mzkx="cek" aria-label="Çek"><i></i></button>${K.a!=='plk'?'<button data-mzkx="plk">Plakaya dön</button>':'<span></span>'}</footer>`;
+ const v=$('mzkv');if(K.st){v.srcObject=K.st;v.play().catch(()=>{});v.onloadeddata=()=>mzKdon();if(v.readyState>=2)mzKdon()}}
+async function mzKdon(){const K=mzK;if(!K||K.mesgul||!K.st||K.dur||!K.ocr||!['plk','say','ltr'].includes(K.a))return;const v=$('mzkv');if(!v||v.readyState<2||!v.videoWidth)return;
+ K.mesgul=1;const a=K.a;try{const x=await mzOku(v,mzKCer(),a==='plk'?'p':'r');if(mzK===K&&!K.dur&&K.a===a)await mzKIsle(x,null)}catch(e){}finally{K.mesgul=0;if(mzK===K&&!K.dur&&['plk','say','ltr'].includes(K.a))setTimeout(mzKdon,200)}}
+const mzKYaz=(s,z)=>{if(!mzK||!z&&mzK.uzT>Date.now())return;mzK.not=s;const e=$('mzko');if(e)e.textContent=s};
+// okunan: canlı görüntüden (f yok) ya da çekilen fotoğraftan (f var). Canlıda aynı sonuç art arda iki kez gelince kabul edilir
+async function mzKIsle(x,f){const K=mzK,M=mzMak();
+ if(K.a==='plk'){const a=mzNorm(x.a),l=mzEsle(a);if(K.ist&&l.some(y=>y.m[2]===K.ist)&&l[0].m[2]!==K.ist){const y=l.find(y=>y.m[2]===K.ist);if(y.d<=l[0].d+.5)l.unshift(y)}
+  const ok=mzTamam(l,a),b=l[0];if(a)mzKYaz(ok?`${mzKod(b.m)} bulundu`:`Okunan: ${x.m||a}`);
+  if(ok&&(f||b.d===0||K.son===b.m[2])){K.mid=b.m[2];K.p=a;K.e='o';return mzKAl(0,f)}
+  if(f&&K.ist&&!(ok&&b.m[2]!==K.ist)){K.mid=K.ist;K.p=a;K.e=ok?'o':'l';return mzKAl(0,f)}
+  K.son=ok?b.m[2]:null;if(f){K.oa=a;K.ad=l;K.f[0]=f;K.k[0]=await mzKGpsAl();if(mzK!==K)return;return mzKSec(0)}return}
+ const m=M.get(K.mid),i=K.a==='say'?1:2,A=i===1?mzSayAday(x.l,m):mzLtAday(x.l),b=A.l[0];
+ if(b)mzKYaz(`Okunan: ${mzN(b.v,b.v%1?1:0)}${i===2?' lt':''}`);else if(x.a)mzKYaz(i===1&&A.son?`Okunan ${x.a}, son ${mzN(A.son.s)} ile uymuyor`:`Okunan: ${x.a}`);
+ const ayni=i===2&&K.sr&&mzNorm(x.a)===K.sr,emin=b&&!ayni&&(f||Date.now()-K.ta>1500)&&(i===1?(A.son?b.n>=1:b.n>=2):(A.top&&A.sT==null?0:b.n>=2));
+ if(ayni&&!f)return mzKYaz('Tankerin sayacına çevir');
+ if(b&&emin&&(f||K.son===b.v)){if(i===1){K.sv=b.v;K.s='o';K.sr=mzNorm(x.a)}else{K.lv=b.v;K.l='o';if(b.t)K.t=b.t}return mzKAl(i,f)}
+ K.son=b?b.v:null;if(f){K.ad=A.l;K.f[i]=f;K.k[i]=await mzKGpsAl();if(mzK!==K)return;if(i===2&&A.top&&A.sT==null){if(b)K.t=b.t;K.ad=[]}return mzKSec(i)}}
+const mzKGps=()=>{const g=mzK?.g;return g&&Date.now()-g[3]<30000?g.slice(0,3):0},
+mzKGpsAl=()=>new Promise(ok=>{const K=mzK,g=mzKGps();if(g||!navigator.geolocation)return ok(g);let b=0;const bit=()=>{if(!b){b=1;ok(mzK===K?mzKGps():0)}};setTimeout(bit,4000);
+ try{navigator.geolocation.getCurrentPosition(p=>{if(mzK===K)K.g=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy),Date.now()];bit()},bit,{enableHighAccuracy:true,maximumAge:5000,timeout:4000})}catch(e){bit()}});
+// fotoğraf alınır, konum bakılır, sonraki adıma geçilir. Plaka ile ikinci fotoğraf arası en çok 10 m
+async function mzKAl(i,f){const K=mzK;K.dur=1;try{f=f||await mzKKare();if(mzK!==K)return;const g=await mzKGpsAl();if(mzK!==K)return;
+ if(i>0&&!K.dsu){const ilk=K.k[0],d=mzMes(ilk,g);if(d!=null&&ilk[2]<=25&&g[2]<=25&&d>10){K.dur=0;K.son=null;mzKYaz(`Plakadan ${d} m uzaktasın. Makinenin yanında çek, en çok 10 m.`,1);K.uzT=Date.now()+4000;navigator.vibrate?.([80,60,80]);if(i===1)K.sv=null;else K.lv=null;setTimeout(mzKdon,400);return}
+  K.dsu=1;K.d=d;if(d==null||ilk[2]>25||g[2]>25)K.u.push(!ilk||!g?'Konum alınamadı, plakaya uzaklık bilinmiyor':`Konum zayıf (±${Math.max(ilk[2],g[2])} m), plakaya uzaklık ${d} m`)}
+ if(K.f[i]?.u&&K.f[i]!==f)URL.revokeObjectURL(K.f[i].u);f.u=f.u||URL.createObjectURL(f.b);K.f[i]=f;K.k[i]=g;navigator.vibrate?.(60);mzKIleri(i)}finally{if(mzK===K)K.dur=0}}
+function mzKIleri(i){const K=mzK,m=mzMak().get(K.mid);K.son=null;K.ta=Date.now();K.not='';K.ad=null;K.gir=null;
+ if(K.duz){K.duz=0;K.a='son'}else if(i===0)K.a=m?.[6]==='y'?'ltr':'say';else if(i===1)K.a='ltr';else K.a='son';
+ if(i===0&&m?.[6]==='y'){K.s='y'}mzKciz()}
+function mzKSec(i){const K=mzK;K.a='sec';K.si=i;K.hep=i===0&&!(K.ad||[]).some(x=>x.d<=Math.max(1.5,(K.oa||'').length*.45))?1:0;if(i){const v=i===1?K.sv:K.lv;K.gir=v?mzSy(v):K.ad?.[0]&&K.ad[0].n>=1?mzSy(K.ad[0].v):''}mzKciz()}
+async function mzKCek(){const K=mzK;if(!K||K.dur||!K.st)return;K.dur=1;mzKYaz('Bakılıyor…');try{const f=await mzKKare(),a=K.a;f.u=URL.createObjectURL(f.b);let x={a:'',l:[]};
+  if(K.ocr)x=await mzOku(f.c,mzKCer().map(q=>q*f.o),a==='plk'?'p':'r').catch(()=>({a:'',l:[]}))
+  if(mzK!==K)return;K.dur=0;await mzKIsle(x,f)}finally{if(mzK===K)K.dur=0}}
+function mzKTus(k){const K=mzK;let v=K.gir||'';if(k==='⌫')v=v.slice(0,-1);else if(k===','){if(!v.includes(','))v=(v||'0')+','}else if(/^\d$/.test(k)){if(v==='0')v='';const[a,b]=v.split(',');if(b!=null?b.length<1:(a||'').length<7)v+=k}K.gir=v;mzKciz()}
+// elle seçilen ya da yazılan değer: kayıtta "elle" diye durur, mühendis görür
+function mzKTamam(){const K=mzK,i=K.si,v=mzS(K.gir),m=mzMak().get(K.mid),h=s=>{const e=$('mzkh');if(e){e.textContent=s;e.className='mz-wu-r'}};
+ if(!(v>0))return h(i===1?'Sayacı seç ya da yaz.':'Litreyi seç ya da yaz.');
+ if(i===1){const son=mzSonS(K.mid);if(son&&v<son.s)return h(`Son okuma ${mzN(son.s)}. Bundan küçük olamaz.`);const ok=K.ad?.[0]?.v===v||v===K.sv&&K.s==='o';K.sv=v;K.s=ok?'o':'e'}
+ else{if(v>1500)return h('Bir makineye 1.500 litreden fazla yazılamaz.');const ok=K.ad?.[0]?.v===v||v===K.lv&&K.l==='o';K.lv=v;K.l=ok?'o':'e';if(!ok&&!(mzAyar().sy==='t'&&mzSonT()==null))K.t=0}
+ if(!K.f[i]){K.a=i===1?'say':'ltr';K.duz=0;return mzKciz()}mzKIleri(i)}
+async function mzKKaydet(){const K=mzK,m=mzMak().get(K.mid),h=s=>{const e=$('mzkh');if(e)e.textContent=s};
+ if(!m)return h('Makineyi seç.');if(!(K.lv>0))return h('Litreyi seç.');
+ const me={f:K.f.map(f=>f?1:0),p:K.p||'',e:K.e||'l',k:K.k,s:m[6]==='y'?'y':K.s||'y',l:K.l||'e',u:K.u.slice(0,4)};if(K.d!=null)me.d=K.d;if(K.t)me.t=K.t;
+ if(me.s==='e')me.u.push(`${m[6]==='k'?'Km':'Saat'} elle girildi`);if(me.l==='e')me.u.push('Litre elle girildi');if(me.e==='l')me.u.push(me.p?`Makine listeden seçildi, okunan ${me.p}`:'Makine listeden seçildi');
+ const bl=[];for(const f of K.f)bl.push(f?await f.b.arrayBuffer():null);
+ kimle(async()=>{if(!mzK||mzK!==K)return;const ad=kimAd(),z=[Date.now(),'vr',mzGun(),K.mid,K.lv,me.s==='y'?0:K.sv||0,ad,'',m[9]||'','',me,ad],id=mzKid(z);
+  try{for(let n=1;n<=3;n++)if(bl[n-1])await mdb('readwrite',s=>s.put(bl[n-1],mzFk(id,n)))}catch(e){}
+  mzL().push(z);if(!kyaz()){mzL().pop();return h(typeof hata==='string'?hata:'Kaydedilemedi.')}K.ok=z;K.st?.getTracks().forEach(t=>t.stop());K.st=null;mzciz();mzKciz();setTimeout(mzYukle,1500)})}
+// fotoğraflar sunucuya sırayla gider; gidemeyen sonra yine denenir. Fişin fotoğrafı da gider
+let mzYk=0;
+async function mzYukle(){if(mzYk||!mzRol()||!OS||navigator.onLine===false)return;mzYk=1;try{let g={};try{g=JSON.parse(localStorage.s4mzg||'{}')}catch(e){}
+ for(const z of mzL()){const me=mzMeta(z);if(!me)continue;const ns=[1,2,3].filter(n=>me.f?.[n-1]);if(!ns.length)continue;const id=mzFid(z);
+  for(const n of ns){const k=mzFk(id,n);if(g[k])continue;const b=await mdb('readonly',s=>s.get(k)).catch(()=>null);if(!b)continue;
+   const r=await oiste({is:'mzfoto',id,n,resim:await b64(b)},60000);if(r.ok||r.status===400){g[k]=1;try{localStorage.s4mzg=JSON.stringify(g)}catch(e){}}else if(r.status!==409)return}}}catch(e){}finally{mzYk=0}}
+setInterval(()=>{if(!document.hidden)mzYukle()},30000);
+// kaydın fotoğrafı: önce telefonda, yoksa sunucudan iner ve telefonda kalır
+async function mzKFoto(id,n,el){const k=mzFk(id,n);try{let b=await mdb('readonly',s=>s.get(k)).catch(()=>null);
+ if(!b&&OS){const r=await oiste({is:'mzresim',id,n},60000);if(r.ok){b=await r.arrayBuffer();mdb('readwrite',s=>s.put(b,k)).catch(()=>{})}}
+ if(b&&el?.isConnected){el.src=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));el.hidden=false;el.closest('a,button')?.removeAttribute('hidden')}else if(el?.isConnected)el.closest('.mz-kfi')?.classList.add('mz-kfy')}catch(e){}}
+$('mzkam').onclick=e=>{const b=e.target.closest('button');if(!b||!mzK)return;const d=b.dataset,K=mzK;
+ if(d.mzkt)return mzKTus(d.mzkt);if(d.mzkv){K.gir=mzSy(d.mzkv);mzKciz();return}
+ if(d.mzkm){const a=K.oa||'';K.mid=d.mzkm;K.e=K.ad?.[0]?.m?.[2]===d.mzkm&&mzTamam(K.ad,a)?'o':'l';K.p=a;K.hep=0;if(K.f[0]){if(!K.k[0])K.k[0]=mzKGps();mzKIleri(0)}else{K.a='plk';K.ist=d.mzkm;mzKciz()}return}
+ if(d.mzkd!=null){const i=+d.mzkd;K.duz=1;if(i===0){K.ad=mzEsle(K.p||'');K.oa=K.p||'';mzKSec(0)}else{K.ad=null;mzKSec(i)}return}
+ const x=d.mzkx;if(x==='kapat')return mzKKapat();if(x==='cek')return mzKCek();if(x==='kaydet')return mzKKaydet();if(x==='tamam')return mzKTamam();
+ if(x==='hep'){K.hep=1;mzKciz();return}if(x==='liste'){K.oa=K.oa||'';K.ad=K.ad||[];mzKSec(0);K.hep=!K.ad.length;mzKciz();return}
+ if(x==='yok'){K.s='y';K.sv=0;K.f[1]=null;K.k[1]=0;mzKIleri(1);return}
+ if(x==='plk'){K.a='plk';K.mid='';K.dsu=0;K.u=[];K.son=null;mzKciz();return}
+ if(x==='yine'){mzKKapat();mzKAc();return}
+ if(x==='elle'){const mid=K.mid||K.ist;mzKKapat();mzWAc('vr',null,mid);return}};
+$('mzkam').onkeydown=e=>{const K=mzK;if(!K||K.a!=='sec'||!K.si||e.target.closest('input'))return;if(/^\d$/.test(e.key)||e.key===','||e.key==='.'||e.key==='Backspace'){e.preventDefault();mzKTus(e.key==='.'?',':e.key==='Backspace'?'⌫':e.key)}else if(e.key==='Enter'){e.preventDefault();mzKTamam()}};
+// mühendis fotoğrafa dokununca büyük görür
+function mzFB(i){const E=$('mzfb'),l=[...i.parentElement.querySelectorAll('img[data-mzkf]:not([hidden])')];E.innerHTML=`<header class="mz-wu"><button data-mzfx="1">Kapat</button><h2>${es(i.alt)}</h2><span></span></header><div class="mz-fbg">${l.map(x=>`<figure><img src="${x.src}" alt="${es(x.alt)}"><figcaption>${es(x.alt)}</figcaption></figure>`).join('')}</div>`;E.classList.add('ac');document.documentElement.classList.add('mzkam');E.querySelector('button').focus();
+ E.querySelectorAll('figure')[l.indexOf(i)]?.scrollIntoView({block:'start'})}
+const mzFBK=()=>{$('mzfb').classList.remove('ac');if(!mzK)document.documentElement.classList.remove('mzkam')};
+$('mzfb').onclick=e=>{if(e.target.closest('[data-mzfx]'))mzFBK()};
+// uygulama arkaya geçince kamera kapanır, dönünce kaldığı adımdan açılır; mazot ekranı kapanırsa akış da kapanır
+document.addEventListener('visibilitychange',()=>{const K=mzK;if(!K)return;if(document.hidden){K.st?.getTracks().forEach(t=>t.stop());K.st=null}else if(['plk','say','ltr'].includes(K.a))mzKKam()});
+new MutationObserver(()=>{if(mzK&&!$('mzp').classList.contains('ac'))mzKKapat()}).observe($('mzp'),{attributes:true,attributeFilter:['class']});
 }
 </script></body></html>

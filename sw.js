@@ -1,9 +1,10 @@
 // İnternetsiz açılış: önce telefondaki kopya, arkada yenisi
-const P='pdf-3.11',A='s4-2.75',D=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png','jspdf.js','rapor-r.ttf','rapor-b.ttf','rapor-t.ttf','logo-bakanlik.jpg','logo-dsi.jpg','selam-gun.webp','selam-aksam.webp','imalat.webp','imalat-kol.webp','su-a.webp','su-b.webp','su-v.webp','silindir-m.webp','silindir-y.webp','yeni-yil-3.webp'];
+const P='pdf-3.11',O='ocr-7.0.0',A='s4-2.76',D=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png','jspdf.js','rapor-r.ttf','rapor-b.ttf','rapor-t.ttf','logo-bakanlik.jpg','logo-dsi.jpg','selam-gun.webp','selam-aksam.webp','imalat.webp','imalat-kol.webp','su-a.webp','su-b.webp','su-v.webp','silindir-m.webp','silindir-y.webp','yeni-yil-3.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(A).then(c=>c.addAll(D.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==A&&n!==P).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==A&&n!==P&&n!==O).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
 // PDF gösterici sürümle değişmez, bir kez iner
+if(/\/ocr\//.test(u.pathname))return e.respondWith(caches.open(O).then(async c=>{const v=await c.match(e.request);if(v)return v;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));
 if(/\/pdfgor(-isci)?\.js$/.test(u.pathname))return e.respondWith(caches.open(P).then(async c=>{const v=await c.match(e.request);if(v)return v;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));
 e.respondWith(caches.open(A).then(async c=>{const v=await c.match(e.request,{ignoreSearch:true}),n=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok&&!r.redirected)c.put(e.request,r.clone());return r});if(e.request.mode==='navigate'){if(!v)return n;e.waitUntil(n.catch(()=>{}));return Promise.race([n.then(r=>r.ok?r.clone():v).catch(()=>v),new Promise(k=>setTimeout(()=>k(v),3000))])}if(v){e.waitUntil(n.catch(()=>{}));return v}return n}))});
 // bildirim gelince göster, dokununca programı aç
