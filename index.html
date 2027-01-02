@@ -1107,6 +1107,12 @@ html.mzkam #nv{display:none}html.mzkam #mzp{bottom:0}
 .mz-fbg figure{margin:0}
 .mz-fbg img{width:100%;display:block}
 .mz-fbg figcaption{padding:6px 14px;font-size:14px;color:var(--mz-s)}
+
+.mz-kn{font-size:13px;font-weight:800;letter-spacing:.5px;background:#000000a6;border-radius:99px;padding:2px 10px;margin-bottom:2px}
+.mz-kg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#0b1f24;text-align:center;z-index:3}
+.mz-kg p{margin:0;font-size:18px;font-weight:700;color:#9be7b0}
+.mz-kg span{font-size:15px;font-weight:800;color:#cfe3e7}
+.mz-kg b{font-size:26px;font-weight:800;line-height:1.2}
 </style></head><body><div id="slm" role="status"></div><script>{const e=document.getElementById('slm'),s=new Date().getHours(),g=s>=5&&s<18,p=document.createElement('p'),i=new Image();let a='',z=0;
 if(navigator.standalone===true&&/iPhone/.test(navigator.userAgent)&&innerWidth<500)document.documentElement.style.setProperty('--h',Math.max(screen.height,screen.width)+'px');
 try{a=(localStorage.s4kim||'').split('|').map(x=>x.trim()).filter(Boolean).join(' ')}catch(x){}
@@ -1173,7 +1179,7 @@ const sny=()=>{const s=document.documentElement.style,o=navigator.standalone===t
 const m=L.map('m',{zoomControl:false,maxZoom:20,minZoom:6,zoomSnap:.25,preferCanvas:true,rotate:true,touchRotate:true,touchPitch:true,rotateControl:false,pitchDrag:true,shiftKeyRotate:true,pitchMaxDistance:2.2});
 // döndürme ve eğme: --br haritanın açısı, simgelerdeki oklar onunla döner. Pusula tek dokunuşta kuzeye ve düze alır
 const BR=()=>m.getBearing?.()||0,EGM=55;{const f=m._setPitchAndBearing;m._setPitchAndBearing=function(p,...a){return f.call(this,Math.max(0,Math.min(EGM,p)),...a)};
- const g=m._getBoundsCenterZoom;m._getBoundsCenterZoom=function(b,o){if(!BR())return g.call(this,b,o);o=o||{};b=b.getBounds?b.getBounds():L.latLngBounds(b);const p=L.point(o.paddingTopLeft||o.padding||[0,0]),q=L.point(o.paddingBottomRight||o.padding||[0,0]);let z=this.getBoundsZoom(b,false,p.add(q));z=typeof o.maxZoom==='number'?Math.min(o.maxZoom,z):z;if(z===Infinity)return{center:b.getCenter(),zoom:z};const d=q.subtract(p).divideBy(2),a=BR()*Math.PI/180,e=L.point(d.x*Math.cos(a)+d.y*Math.sin(a),-d.x*Math.sin(a)+d.y*Math.cos(a));return{center:this.unproject(this.project(b.getSouthWest(),z).add(this.project(b.getNorthEast(),z)).divideBy(2).add(e),z),zoom:z}}}m.attributionControl.setPrefix('<b>Sürüm 2.79</b>');addEventListener('resize',()=>{sny();m.invalidateSize()});addEventListener('focusout',()=>setTimeout(kilit,120));addEventListener('pageshow',()=>{sny();m.invalidateSize()});
+ const g=m._getBoundsCenterZoom;m._getBoundsCenterZoom=function(b,o){if(!BR())return g.call(this,b,o);o=o||{};b=b.getBounds?b.getBounds():L.latLngBounds(b);const p=L.point(o.paddingTopLeft||o.padding||[0,0]),q=L.point(o.paddingBottomRight||o.padding||[0,0]);let z=this.getBoundsZoom(b,false,p.add(q));z=typeof o.maxZoom==='number'?Math.min(o.maxZoom,z):z;if(z===Infinity)return{center:b.getCenter(),zoom:z};const d=q.subtract(p).divideBy(2),a=BR()*Math.PI/180,e=L.point(d.x*Math.cos(a)+d.y*Math.sin(a),-d.x*Math.sin(a)+d.y*Math.cos(a));return{center:this.unproject(this.project(b.getSouthWest(),z).add(this.project(b.getNorthEast(),z)).divideBy(2).add(e),z),zoom:z}}}m.attributionControl.setPrefix('<b>Sürüm 2.80</b>');addEventListener('resize',()=>{sny();m.invalidateSize()});addEventListener('focusout',()=>setTimeout(kilit,120));addEventListener('pageshow',()=>{sny();m.invalidateSize()});
 const UY='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer';
 // alt haritalar. NASA görüntüsü kaba olduğundan altında Maxar durur
 const MX=()=>[KAT(UY+'/tile/{z}/{y}/{x}',{maxNativeZoom:17,maxZoom:20,attribution:'<span id="ut"></span>Esri, Maxar, Earthstar Geographics',zIndex:1}),KAT(UY+'/tile/{z}/{y}/{x}?blankTile=false',{minZoom:18,maxNativeZoom:19,maxZoom:20,zIndex:2})];
@@ -2403,7 +2409,7 @@ rgun=q=>{const ki=(w,t)=>[w&&es(tak(w)),t].filter(Boolean).join(', '),yg=(l,ad)=
 function rciz(){const{L,ta}=rapor(),[b,e]=sayi(),E=$('rl'),sc=E.scrollTop,bg=gunA(Date.now()),q=L.find(z=>z.g===bg),G=L.filter(z=>z.g!==bg),od=OS&&bdr()!=='sor',o=`<div class="ys-o${od?' sk':''}">${odur()}</div>`;
  $('rgb').innerHTML=rgm?'Bugün':'Geçmiş<i class="ek-ok"></i>';$('rh').textContent=rgm?'Geçmiş İşler':'Yapılmış İşler';$('ysd').hidden=rgm;
  E.innerHTML=(rgm?`<p class="ek-p">Toplam <b>${tm3(b)}</b> yapı bitti, <b>${tm3(e)}</b> kaldı. Yapılan yol <b>${YT()}</b>.</p>${G.map(z=>{const a=rga.has(z.g),d=new Date(z.g+'T12:00');return`<div class="pg-k${a?' pac':''}"><button class="pg-b" data-a="${z.g}" aria-expanded="${a}"><span class="ys-g"><b>${d.getDate()}</b><small>${d.toLocaleDateString('tr-TR',{month:'short'})}</small></span><span class="pg-n"><b>${d.toLocaleDateString('tr-TR',{weekday:'long'})}</b><small>${rsay(z).map(k=>k.join(' ')).join(', ')||es(z.s[0]?.[0]||'')}</small></span><i></i></button>${a?`<div class="ys-i">${rgun(z)}<button class="ys-p" data-gr="${z.g}">Bu günün raporu (PDF)</button></div>`:''}</div>`}).join('')||'<p class="ek-p">Geçmiş kayıt yok.</p>'}${ta.length?`<h2 class="ek-h">Tarihi kayıtlı değil<span>${ta.length} yapı</span></h2><div class="ek-k">${hatla(ta.map(y=>({y}))).map(([h,v])=>rsat('✓',`${h} <i>${v}</i>`,'')).join('')}</div>`:''}`
- :`${od?'':o}<div class="ys-b"><h2>Bugün</h2><p>${pgy(bg)}</p></div>${rgun(q||{g:bg,s:[],b:[],a:[],x:[],n:[],su:[],p:[],f:[],y:[],mz:[]})}${od?o:''}${KIM?`<div class="ys-a"><p>Adın: <b>${es(kimAd())}</b>. Sürüm 2.79</p><button id="kd">Değiştir</button></div>${gvn()?.y?`<div style="margin:0 16px"><button class="gv-e" id="kde">Ekip ve görevler${gvbn?`, ${gvbn} onay bekliyor`:''}</button></div>`:''}`:''}`);
+ :`${od?'':o}<div class="ys-b"><h2>Bugün</h2><p>${pgy(bg)}</p></div>${rgun(q||{g:bg,s:[],b:[],a:[],x:[],n:[],su:[],p:[],f:[],y:[],mz:[]})}${od?o:''}${KIM?`<div class="ys-a"><p>Adın: <b>${es(kimAd())}</b>. Sürüm 2.80</p><button id="kd">Değiştir</button></div>${gvn()?.y?`<div style="margin:0 16px"><button class="gv-e" id="kde">Ekip ve görevler${gvbn?`, ${gvbn} onay bekliyor`:''}</button></div>`:''}`:''}`);
  E.scrollTop=sc;if($('obt'))$('obt').onclick=()=>OS?bac_($('obt')):oac();fbag(E);const f=(s,g)=>E.querySelectorAll(s).forEach(d=>d.onclick=()=>g(d));f('[data-gr]',d=>kimle(()=>rac(d.dataset.gr)));f('[data-g]',d=>fgon(FO.filter(f=>gunA(f.t)===d.dataset.g&&fyl(f)===(d.dataset.gk==='y')),d));f('[data-isk]',d=>{const[c,g]=d.dataset.isk.split('|');isk[g]=c;rciz();E.querySelector(`[data-isk="${c}|${g}"]`)?.focus({preventScroll:true})});if($('kde'))$('kde').onclick=ykac;if($('kd'))$('kd').onclick=()=>kimSor(rciz);
  f('[data-a]',d=>{const g=d.dataset.a;rga.has(g)?rga.delete(g):rga.add(g);rciz();E.querySelector(`[data-a="${g}"]`).focus({preventScroll:true})});
  f('[data-i]',d=>{if(d.textContent!=='Emin misin?'){d.textContent='Emin misin?';return}osil(kid('n',KY.n[+d.dataset.i]));KY.n.splice(+d.dataset.i,1);kyaz();rciz()})}
@@ -2984,7 +2990,7 @@ function mzLtAday(l){const top=mzAyar().sy==='t',sT=top?mzSonT():null,o=[];
  o.sort((x,y)=>y.p-x.p);const s=[];for(const x of o)if(!s.some(y=>y.v===x.v))s.push(x);return{l:s,top,sT}}
 const mzMes=(a,b)=>{if(!a||!b)return null;const R=6371e3,r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.round(Math.sqrt(x*x+y*y)*R)};
 let mzK=null;
-const MZKA={plk:['Plakayı çerçeveye al','Plaka yoksa makinenin üstünde yazan kodu'],say:['Göstergeyi çerçeveye al',''],ltr:['Tankerin sayacını çerçeveye al','Verdiğin litre okunacak']},
+const MZKA={plk:['Plakayı çek','Plaka yoksa makinenin üstünde yazan kodu çek'],say:['Göstergeyi çek','Yalnız göstergeyi çerçeveye al'],ltr:['Tankerin sayacını çek','Verdiğin litre okunacak']},
 MZKO={plk:4.2,say:2.6,ltr:2.6};
 function mzKAc(mid){if(mzK)return;mzK={ta:Date.now(),a:'plk',ist:mid||'',f:[null,null,null],k:[0,0,0],u:[],g:null,w:null,son:null,ard:0,dur:0,ocr:1,t0:Date.now()};
  $('mzkam').classList.add('ac');document.documentElement.classList.add('mzkam');mzKciz();
@@ -3018,9 +3024,9 @@ function mzKciz(){const K=mzK,E=$('mzkam');if(!K)return;const M=mzMak(),m=M.get(
    ${c.length?`<div class="mz-hz">${c.map(x=>`<button data-mzkv="${x.v}">${mzN(x.v,x.v%1?1:0)}</button>`).join('')}</div>`:''}
    <div class="mz-ek-g"><b>${mzKF(v)}</b><span>${i===1?bir.toLocaleLowerCase('tr'):'lt'}</span></div><p id="mzkh" class="mz-wip"></p>${mzTus().replace(/data-mzwt/g,'data-mzkt')}`}
   E.innerHTML=`${ust}<div class="mz-wg">${g}</div>${i?`<footer class="mz-wa"><button class="mz-b1 mz-wi" data-mzkx="tamam">Tamam</button></footer>`:''}`;return}
- const[b1,b2]=MZKA[K.a],adlar={say:`${bir==='Km'?'Km':'Çalışma saati'} göstergesini çerçeveye al`};
+ const[b1,b2]=MZKA[K.a],adlar={say:`${bir==='Km'?'Aracın km göstergesini':'Çalışma saatini'} çek`},top=m?.[6]==='y'?2:3,no=K.a==='plk'?1:K.a==='say'?2:top,gec=K.gec&&K.gec.z>Date.now()?K.gec:null;
  E.innerHTML=`${ust}<div class="mz-ks"><video id="mzkv" playsinline muted autoplay></video><div class="mz-kp" aria-hidden="true"><div id="mzkc" class="mz-kc" style="aspect-ratio:${MZKO[K.a]}"></div></div>
-  <div class="mz-ki"><b>${es(adlar[K.a]||b1)}</b>${b2?`<small>${es(b2)}</small>`:''}</div><p id="mzko" class="mz-ko2" role="status">${K.hata==='kamera'?'Kamera açılamadı. Telefonun ayarlarından bu siteye kamera izni ver.':!K.ocr?'Okuyucu inemedi. Çek, sonra dokunarak seç.':K.not||'Okunuyor…'}</p></div>
+  <div class="mz-ki"><span class="mz-kn">${K.a==='plk'&&!K.mid?'1':no} / ${top}</span><b>${es(adlar[K.a]||b1)}</b>${b2?`<small>${es(b2)}</small>`:''}</div><p id="mzko" class="mz-ko2" role="status">${K.hata==='kamera'?'Kamera açılamadı. Telefonun ayarlarından bu siteye kamera izni ver.':!K.ocr?'Okuyucu inemedi. Çek, sonra dokunarak seç.':K.not||'Çerçeveye al, düğmeye bas.'}</p>${gec?`<div class="mz-kg" role="status"><p>✓ ${es(gec.v)}</p><span>${no} / ${top}</span><b>${es(adlar[K.a]||b1)}</b></div>`:''}</div>
   <footer class="mz-kd">${K.hata==='kamera'?'<button data-mzkx="elle">Elle gir</button>':K.a==='plk'?'<button data-mzkx="liste">Listeden seç</button>':K.a==='say'?'<button data-mzkx="yok">Sayaç yok</button>':'<span></span>'}<button class="mz-kx" data-mzkx="cek" aria-label="Çek"><i></i></button>${K.a!=='plk'?'<button data-mzkx="plk">Plakaya dön</button>':'<span></span>'}</footer>`;
  const v=$('mzkv');if(K.st){v.srcObject=K.st;v.play().catch(()=>{});v.onloadeddata=()=>mzKdon();if(v.readyState>=2)mzKdon()}}
 async function mzKdon(){const K=mzK;if(!K||K.mesgul||!K.st||K.dur||!K.ocr||!['plk','say','ltr'].includes(K.a))return;const v=$('mzkv');if(!v||v.readyState<2||!v.videoWidth)return;
@@ -3029,15 +3035,15 @@ const mzKYaz=(s,z)=>{if(!mzK||!z&&mzK.uzT>Date.now())return;mzK.not=s;const e=$(
 // okunan: canlı görüntüden (f yok) ya da çekilen fotoğraftan (f var). Canlıda aynı sonuç art arda iki kez gelince kabul edilir
 async function mzKIsle(x,f){const K=mzK,M=mzMak();
  if(K.a==='plk'){const a=mzNorm(x.a),l=mzEsle(a);if(K.ist&&l.some(y=>y.m[2]===K.ist)&&l[0].m[2]!==K.ist){const y=l.find(y=>y.m[2]===K.ist);if(y.d<=l[0].d+.5)l.unshift(y)}
-  const ok=mzTamam(l,a),b=l[0];if(a)mzKYaz(ok?`${mzKod(b.m)} bulundu`:`Okunan: ${x.m||a}`);
-  if(ok&&(f||b.d===0||K.son===b.m[2])){K.mid=b.m[2];K.p=a;K.e='o';return mzKAl(0,f)}
+  const ok=mzTamam(l,a),b=l[0];if(a&&!f)mzKYaz(ok?`${mzKod(b.m)} görünüyor. Düğmeye bas.`:`Okunan: ${x.m||a}`);
+  if(ok&&f){K.mid=b.m[2];K.p=a;K.e='o';return mzKAl(0,f)}
   if(f&&K.ist&&!(ok&&b.m[2]!==K.ist)){K.mid=K.ist;K.p=a;K.e=ok?'o':'l';return mzKAl(0,f)}
   K.son=ok?b.m[2]:null;if(f){K.oa=a;K.ad=l;K.f[0]=f;K.k[0]=await mzKGpsAl();if(mzK!==K)return;return mzKSec(0)}return}
  const m=M.get(K.mid),i=K.a==='say'?1:2,A=i===1?mzSayAday(x.l,m):mzLtAday(x.l),b=A.l[0];
- if(b)mzKYaz(`Okunan: ${mzN(b.v,b.v%1?1:0)}${i===2?' lt':''}`);else if(x.a)mzKYaz(i===1&&A.son?`Okunan ${x.a}, son ${mzN(A.son.s)} ile uymuyor`:`Okunan: ${x.a}`);
- const ayni=i===2&&K.sr&&mzNorm(x.a)===K.sr,emin=b&&!ayni&&(f||Date.now()-K.ta>1500)&&(i===1?(A.son?b.n>=1:b.n>=2):(A.top&&A.sT==null?0:b.n>=2));
+ if(b&&!f)mzKYaz(`Okunan: ${mzN(b.v,b.v%1?1:0)}${i===2?' lt':''}. Düğmeye bas.`);
+ const ayni=i===2&&K.sr&&mzNorm(x.a)===K.sr,emin=b&&!ayni&&f&&(A.top&&A.sT==null&&i===2?0:b.n>=1);
  if(ayni&&!f)return mzKYaz('Tankerin sayacına çevir');
- if(b&&emin&&(f||K.son===b.v)){if(i===1){K.sv=b.v;K.s='o';K.sr=mzNorm(x.a)}else{K.lv=b.v;K.l='o';if(b.t)K.t=b.t}return mzKAl(i,f)}
+ if(b&&emin){if(i===1){K.sv=b.v;K.s='o';K.sr=mzNorm(x.a)}else{K.lv=b.v;K.l='o';if(b.t)K.t=b.t}return mzKAl(i,f)}
  K.son=b?b.v:null;if(f){K.ad=A.l;K.f[i]=f;K.k[i]=await mzKGpsAl();if(mzK!==K)return;if(i===2&&A.top&&A.sT==null){if(b)K.t=b.t;K.ad=[]}return mzKSec(i)}}
 const mzKGps=()=>{const g=mzK?.g;return g&&Date.now()-g[3]<30000?g.slice(0,3):0},
 mzKGpsAl=()=>new Promise(ok=>{const K=mzK,g=mzKGps();if(g||!navigator.geolocation)return ok(g);let b=0;const bit=()=>{if(!b){b=1;ok(mzK===K?mzKGps():0)}};setTimeout(bit,4000);
@@ -3046,12 +3052,12 @@ mzKGpsAl=()=>new Promise(ok=>{const K=mzK,g=mzKGps();if(g||!navigator.geolocatio
 async function mzKAl(i,f){const K=mzK;K.dur=1;try{f=f||await mzKKare();if(mzK!==K)return;const g=await mzKGpsAl();if(mzK!==K)return;
  if(i>0&&!K.dsu){const ilk=K.k[0],d=mzMes(ilk,g);if(d!=null&&ilk[2]<=25&&g[2]<=25&&d>10){K.dur=0;K.son=null;mzKYaz(`Plakadan ${d} m uzaktasın. Makinenin yanında çek, en çok 10 m.`,1);K.uzT=Date.now()+4000;navigator.vibrate?.([80,60,80]);if(i===1)K.sv=null;else K.lv=null;setTimeout(mzKdon,400);return}
   K.dsu=1;K.d=d;if(d==null||ilk[2]>25||g[2]>25)K.u.push(!ilk||!g?'Konum alınamadı, plakaya uzaklık bilinmiyor':`Konum zayıf (±${Math.max(ilk[2],g[2])} m), plakaya uzaklık ${d} m`)}
- if(K.f[i]?.u&&K.f[i]!==f)URL.revokeObjectURL(K.f[i].u);f.u=f.u||URL.createObjectURL(f.b);K.f[i]=f;K.k[i]=g;navigator.vibrate?.(60);mzKIleri(i)}finally{if(mzK===K)K.dur=0}}
+ if(K.f[i]?.u&&K.f[i]!==f)URL.revokeObjectURL(K.f[i].u);f.u=f.u||URL.createObjectURL(f.b);K.f[i]=f;K.k[i]=g;navigator.vibrate?.(60);const bir=mzMak().get(K.mid)?.[6]==='k'?'Km':'Saat';K.gec={v:i===0?`Makine: ${mzKDeg(K,0)}`:i===1?`${bir}: ${mzKDeg(K,1)}`:`Litre: ${mzKDeg(K,2)}`,z:Date.now()+1400};setTimeout(()=>{if(mzK===K&&K.gec){K.gec=null;if(['plk','say','ltr'].includes(K.a))mzKciz()}},1450);if(i===2||K.duz)K.gec=null;mzKIleri(i)}finally{if(mzK===K)K.dur=0}}
 function mzKIleri(i){const K=mzK,m=mzMak().get(K.mid);K.son=null;K.ta=Date.now();K.not='';K.ad=null;K.gir=null;
  if(K.duz){K.duz=0;K.a='son'}else if(i===0)K.a=m?.[6]==='y'?'ltr':'say';else if(i===1)K.a='ltr';else K.a='son';
  if(i===0&&m?.[6]==='y'){K.s='y'}mzKciz()}
 function mzKSec(i){const K=mzK;K.a='sec';K.si=i;K.hep=i===0&&!(K.ad||[]).some(x=>x.d<=Math.max(1.5,(K.oa||'').length*.45))?1:0;if(i){const v=i===1?K.sv:K.lv;K.gir=v?mzSy(v):K.ad?.[0]&&K.ad[0].n>=1?mzSy(K.ad[0].v):''}mzKciz()}
-async function mzKCek(){const K=mzK;if(!K||K.dur||!K.st)return;K.dur=1;mzKYaz('Bakılıyor…');try{const f=await mzKKare(),a=K.a;f.u=URL.createObjectURL(f.b);let x={a:'',l:[]};
+async function mzKCek(){const K=mzK;if(!K||K.dur||!K.st||K.gec&&K.gec.z>Date.now())return;K.dur=1;mzKYaz('Bakılıyor…');try{const f=await mzKKare(),a=K.a;f.u=URL.createObjectURL(f.b);let x={a:'',l:[]};
   if(K.ocr)x=await mzOku(f.c,mzKCer().map(q=>q*f.o),a==='plk'?'p':'r').catch(()=>({a:'',l:[]}))
   if(mzK!==K)return;K.dur=0;await mzKIsle(x,f)}finally{if(mzK===K)K.dur=0}}
 function mzKTus(k){const K=mzK;let v=K.gir||'';if(k==='⌫')v=v.slice(0,-1);else if(k===','){if(!v.includes(','))v=(v||'0')+','}else if(/^\d$/.test(k)){if(v==='0')v='';const[a,b]=v.split(',');if(b!=null?b.length<1:(a||'').length<7)v+=k}K.gir=v;mzKciz()}
@@ -3082,7 +3088,7 @@ async function mzKFoto(id,n,el){const k=mzFk(id,n);try{let b=await mdb('readonly
  if(b&&el?.isConnected){el.src=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));el.hidden=false;el.closest('a,button')?.removeAttribute('hidden')}else if(el?.isConnected)el.closest('.mz-kfi')?.classList.add('mz-kfy')}catch(e){}}
 $('mzkam').onclick=e=>{const b=e.target.closest('button');if(!b||!mzK)return;const d=b.dataset,K=mzK;
  if(d.mzkt)return mzKTus(d.mzkt);if(d.mzkv){K.gir=mzSy(d.mzkv);mzKciz();return}
- if(d.mzkm){const a=K.oa||'';K.mid=d.mzkm;K.e=K.ad?.[0]?.m?.[2]===d.mzkm&&mzTamam(K.ad,a)?'o':'l';K.p=a;K.hep=0;if(K.f[0]){if(!K.k[0])K.k[0]=mzKGps();mzKIleri(0)}else{K.a='plk';K.ist=d.mzkm;mzKciz()}return}
+ if(d.mzkm){const a=K.oa||'';K.mid=d.mzkm;K.e=K.ad?.[0]?.m?.[2]===d.mzkm&&mzTamam(K.ad,a)?'o':'l';K.p=a;K.hep=0;if(K.f[0]){if(!K.k[0])K.k[0]=mzKGps();K.gec={v:`Makine: ${mzKDeg(K,0)}`,z:Date.now()+1400};setTimeout(()=>{if(mzK===K&&K.gec){K.gec=null;if(['plk','say','ltr'].includes(K.a))mzKciz()}},1450);mzKIleri(0)}else{K.a='plk';K.ist=d.mzkm;mzKciz()}return}
  if(d.mzkd!=null){const i=+d.mzkd;K.duz=1;if(i===0){K.ad=mzEsle(K.p||'');K.oa=K.p||'';mzKSec(0)}else{K.ad=null;mzKSec(i)}return}
  const x=d.mzkx;if(x==='kapat')return mzKKapat();if(x==='cek')return mzKCek();if(x==='kaydet')return mzKKaydet();if(x==='tamam')return mzKTamam();
  if(x==='hep'){K.hep=1;mzKciz();return}if(x==='liste'){K.oa=K.oa||'';K.ad=K.ad||[];mzKSec(0);K.hep=!K.ad.length;mzKciz();return}
