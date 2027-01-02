@@ -1179,7 +1179,7 @@ const sny=()=>{const s=document.documentElement.style,o=navigator.standalone===t
 const m=L.map('m',{zoomControl:false,maxZoom:20,minZoom:6,zoomSnap:.25,preferCanvas:true,rotate:true,touchRotate:true,touchPitch:true,rotateControl:false,pitchDrag:true,shiftKeyRotate:true,pitchMaxDistance:2.2});
 // döndürme ve eğme: --br haritanın açısı, simgelerdeki oklar onunla döner. Pusula tek dokunuşta kuzeye ve düze alır
 const BR=()=>m.getBearing?.()||0,EGM=55;{const f=m._setPitchAndBearing;m._setPitchAndBearing=function(p,...a){return f.call(this,Math.max(0,Math.min(EGM,p)),...a)};
- const g=m._getBoundsCenterZoom;m._getBoundsCenterZoom=function(b,o){if(!BR())return g.call(this,b,o);o=o||{};b=b.getBounds?b.getBounds():L.latLngBounds(b);const p=L.point(o.paddingTopLeft||o.padding||[0,0]),q=L.point(o.paddingBottomRight||o.padding||[0,0]);let z=this.getBoundsZoom(b,false,p.add(q));z=typeof o.maxZoom==='number'?Math.min(o.maxZoom,z):z;if(z===Infinity)return{center:b.getCenter(),zoom:z};const d=q.subtract(p).divideBy(2),a=BR()*Math.PI/180,e=L.point(d.x*Math.cos(a)+d.y*Math.sin(a),-d.x*Math.sin(a)+d.y*Math.cos(a));return{center:this.unproject(this.project(b.getSouthWest(),z).add(this.project(b.getNorthEast(),z)).divideBy(2).add(e),z),zoom:z}}}m.attributionControl.setPrefix('<b>Sürüm 2.80</b>');addEventListener('resize',()=>{sny();m.invalidateSize()});addEventListener('focusout',()=>setTimeout(kilit,120));addEventListener('pageshow',()=>{sny();m.invalidateSize()});
+ const g=m._getBoundsCenterZoom;m._getBoundsCenterZoom=function(b,o){if(!BR())return g.call(this,b,o);o=o||{};b=b.getBounds?b.getBounds():L.latLngBounds(b);const p=L.point(o.paddingTopLeft||o.padding||[0,0]),q=L.point(o.paddingBottomRight||o.padding||[0,0]);let z=this.getBoundsZoom(b,false,p.add(q));z=typeof o.maxZoom==='number'?Math.min(o.maxZoom,z):z;if(z===Infinity)return{center:b.getCenter(),zoom:z};const d=q.subtract(p).divideBy(2),a=BR()*Math.PI/180,e=L.point(d.x*Math.cos(a)+d.y*Math.sin(a),-d.x*Math.sin(a)+d.y*Math.cos(a));return{center:this.unproject(this.project(b.getSouthWest(),z).add(this.project(b.getNorthEast(),z)).divideBy(2).add(e),z),zoom:z}}}m.attributionControl.setPrefix('<b>Sürüm 2.81</b>');addEventListener('resize',()=>{sny();m.invalidateSize()});addEventListener('focusout',()=>setTimeout(kilit,120));addEventListener('pageshow',()=>{sny();m.invalidateSize()});
 const UY='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer';
 // alt haritalar. NASA görüntüsü kaba olduğundan altında Maxar durur
 const MX=()=>[KAT(UY+'/tile/{z}/{y}/{x}',{maxNativeZoom:17,maxZoom:20,attribution:'<span id="ut"></span>Esri, Maxar, Earthstar Geographics',zIndex:1}),KAT(UY+'/tile/{z}/{y}/{x}?blankTile=false',{minZoom:18,maxNativeZoom:19,maxZoom:20,zIndex:2})];
@@ -2409,7 +2409,7 @@ rgun=q=>{const ki=(w,t)=>[w&&es(tak(w)),t].filter(Boolean).join(', '),yg=(l,ad)=
 function rciz(){const{L,ta}=rapor(),[b,e]=sayi(),E=$('rl'),sc=E.scrollTop,bg=gunA(Date.now()),q=L.find(z=>z.g===bg),G=L.filter(z=>z.g!==bg),od=OS&&bdr()!=='sor',o=`<div class="ys-o${od?' sk':''}">${odur()}</div>`;
  $('rgb').innerHTML=rgm?'Bugün':'Geçmiş<i class="ek-ok"></i>';$('rh').textContent=rgm?'Geçmiş İşler':'Yapılmış İşler';$('ysd').hidden=rgm;
  E.innerHTML=(rgm?`<p class="ek-p">Toplam <b>${tm3(b)}</b> yapı bitti, <b>${tm3(e)}</b> kaldı. Yapılan yol <b>${YT()}</b>.</p>${G.map(z=>{const a=rga.has(z.g),d=new Date(z.g+'T12:00');return`<div class="pg-k${a?' pac':''}"><button class="pg-b" data-a="${z.g}" aria-expanded="${a}"><span class="ys-g"><b>${d.getDate()}</b><small>${d.toLocaleDateString('tr-TR',{month:'short'})}</small></span><span class="pg-n"><b>${d.toLocaleDateString('tr-TR',{weekday:'long'})}</b><small>${rsay(z).map(k=>k.join(' ')).join(', ')||es(z.s[0]?.[0]||'')}</small></span><i></i></button>${a?`<div class="ys-i">${rgun(z)}<button class="ys-p" data-gr="${z.g}">Bu günün raporu (PDF)</button></div>`:''}</div>`}).join('')||'<p class="ek-p">Geçmiş kayıt yok.</p>'}${ta.length?`<h2 class="ek-h">Tarihi kayıtlı değil<span>${ta.length} yapı</span></h2><div class="ek-k">${hatla(ta.map(y=>({y}))).map(([h,v])=>rsat('✓',`${h} <i>${v}</i>`,'')).join('')}</div>`:''}`
- :`${od?'':o}<div class="ys-b"><h2>Bugün</h2><p>${pgy(bg)}</p></div>${rgun(q||{g:bg,s:[],b:[],a:[],x:[],n:[],su:[],p:[],f:[],y:[],mz:[]})}${od?o:''}${KIM?`<div class="ys-a"><p>Adın: <b>${es(kimAd())}</b>. Sürüm 2.80</p><button id="kd">Değiştir</button></div>${gvn()?.y?`<div style="margin:0 16px"><button class="gv-e" id="kde">Ekip ve görevler${gvbn?`, ${gvbn} onay bekliyor`:''}</button></div>`:''}`:''}`);
+ :`${od?'':o}<div class="ys-b"><h2>Bugün</h2><p>${pgy(bg)}</p></div>${rgun(q||{g:bg,s:[],b:[],a:[],x:[],n:[],su:[],p:[],f:[],y:[],mz:[]})}${od?o:''}${KIM?`<div class="ys-a"><p>Adın: <b>${es(kimAd())}</b>. Sürüm 2.81</p><button id="kd">Değiştir</button></div>${gvn()?.y?`<div style="margin:0 16px"><button class="gv-e" id="kde">Ekip ve görevler${gvbn?`, ${gvbn} onay bekliyor`:''}</button></div>`:''}`:''}`);
  E.scrollTop=sc;if($('obt'))$('obt').onclick=()=>OS?bac_($('obt')):oac();fbag(E);const f=(s,g)=>E.querySelectorAll(s).forEach(d=>d.onclick=()=>g(d));f('[data-gr]',d=>kimle(()=>rac(d.dataset.gr)));f('[data-g]',d=>fgon(FO.filter(f=>gunA(f.t)===d.dataset.g&&fyl(f)===(d.dataset.gk==='y')),d));f('[data-isk]',d=>{const[c,g]=d.dataset.isk.split('|');isk[g]=c;rciz();E.querySelector(`[data-isk="${c}|${g}"]`)?.focus({preventScroll:true})});if($('kde'))$('kde').onclick=ykac;if($('kd'))$('kd').onclick=()=>kimSor(rciz);
  f('[data-a]',d=>{const g=d.dataset.a;rga.has(g)?rga.delete(g):rga.add(g);rciz();E.querySelector(`[data-a="${g}"]`).focus({preventScroll:true})});
  f('[data-i]',d=>{if(d.textContent!=='Emin misin?'){d.textContent='Emin misin?';return}osil(kid('n',KY.n[+d.dataset.i]));KY.n.splice(+d.dataset.i,1);kyaz();rciz()})}
@@ -2918,13 +2918,17 @@ function mzTes(){if(mzTw)return mzTw;const b=new URL('ocr/',location.href).href;
   .then(()=>Tesseract.createWorker('eng',1,{workerPath:b+'worker.min.js',corePath:b,langPath:b,workerBlobURL:false}))
   .catch(e=>{mzTw=null;throw e})}
 // r: kaynaktaki dikdörtgen [x,y,w,h] piksel. Gri, büyütülmüş, eşiklenmiş; yazı siyah, zemin beyaz. Plakanın mavi TR şeridi beyaz sayılır
-function mzHazir(src,r,hy=84,ters=null,kal=0){const[x,y,w,h]=r,o=hy/h,c=document.createElement('canvas'),P=12;c.width=Math.round(w*o)+P*2;c.height=hy+P*2;const g=c.getContext('2d',{willReadFrequently:true});
+function mzHazir(src,r,hy=84,ters=null,kal=0,yer=0){const[x,y,w,h]=r,o=hy/h,c=document.createElement('canvas'),P=12;c.width=Math.round(w*o)+P*2;c.height=hy+P*2;const g=c.getContext('2d',{willReadFrequently:true});
  g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(src,x,y,w,h,P,P,c.width-P*2,hy);
  const d=g.getImageData(P,P,c.width-P*2,hy),a=d.data,n=a.length/4,v=new Uint8Array(n),his=new Array(256).fill(0);
  for(let i=0;i<n;i++){const R=a[i*4],G=a[i*4+1],B=a[i*4+2];let l=(R*299+G*587+B*114)/1000;if(B>R+45&&B>G+25)l=-1;v[i]=l<0?255:l;if(l>=0)his[v[i]]++}
  let t=0,s=0,S=0,wB=0,mx=-1,th=128;for(let i=0;i<256;i++){t+=his[i];S+=i*his[i]}let sB=0;for(let i=0;i<256;i++){wB+=his[i];if(!wB)continue;const wF=t-wB;if(!wF)break;sB+=i*his[i];const mb=sB/wB,mf=(S-sB)/wF,b=wB*wF*(mb-mf)**2;if(b>mx){mx=b;th=i}}
  if(ters==null){let kara=0;for(let i=0;i<n;i++)if(v[i]<=th)kara++;ters=kara>n/2}
- const W=c.width-P*2,q=new Uint8Array(n);for(let i=0;i<n;i++)q[i]=(v[i]<=th)!==ters?1:0;
+ const W=c.width-P*2,q=new Uint8Array(n);
+ // yer: eşik her noktanın çevresine göre (ışık ya da parlama fotoğrafın bir yanını açtığında yazı kaybolmasın)
+ if(yer){const I=new Float64Array((W+1)*(hy+1));for(let y=0;y<hy;y++){let s=0;for(let x=0;x<W;x++){s+=v[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+s}}
+  const R=Math.max(6,Math.round(hy*.35));for(let y=0;y<hy;y++)for(let x=0;x<W;x++){const x0=Math.max(0,x-R),x1=Math.min(W,x+R+1),y0=Math.max(0,y-R),y1=Math.min(hy,y+R+1),m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0)),l=v[y*W+x];q[y*W+x]=ters?(l>m*1.12&&l>m+12?1:0):(l<m*.88&&l<m-12?1:0)}}
+ else for(let i=0;i<n;i++)q[i]=(v[i]<=th)!==ters?1:0;
  // kenara değen büyük lekeler (göstergenin çerçevesi, plakanın kenarı, arka plan) silinir
  {const L=new Int32Array(n).fill(-1),st=[];for(let i=0;i<n;i++){if(!q[i]||L[i]>=0)continue;let x0=1e9,x1=-1,y0=1e9,y1=-1,ke=0,say=0;const ic=[];st.push(i);L[i]=i;
   while(st.length){const j=st.pop(),xx=j%W,yy=(j/W)|0;ic.push(j);say++;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;if(!xx||!yy||xx===W-1||yy===hy-1)ke=1;
@@ -2955,6 +2959,122 @@ async function mzOku(src,r,t){const w=await mzTes(),G=new Map();
 
  const l=[...G].map(([a,g])=>({a,m:g.m,n:g.n,c:Math.round(g.c),s:g.s||0,p:g.n*25+g.c+a.length*3,k:g.k})).sort((x,y)=>y.p-x.p);
  return{...(l[0]||{a:'',m:'',n:0,c:0}),l}}
+// ---- çekilen fotoğrafı tam çözünürlükte okuma: önce yazının eğimi bulunur ve düzeltilir, sonra yazı satırları aranır,
+// her satır sıkı kırpılıp büyütülerek okunur. Emin olunmayan değer boş bırakılır, şoföre sorulur
+// gri ve eşiklenmiş küçük kopya: eğim ve satır aramak için
+function mzKucuk(src,r,gen){const[x,y,w,h]=r,S=Math.min(1,gen/w),W=Math.max(8,Math.round(w*S)),H=Math.max(8,Math.round(h*S)),c=document.createElement('canvas');c.width=W;c.height=H;
+ const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,x,y,w,h,0,0,W,H);const a=g.getImageData(0,0,W,H).data,n=W*H,v=new Uint8Array(n),his=new Array(256).fill(0);
+ for(let i=0;i<n;i++){v[i]=(a[i*4]*299+a[i*4+1]*587+a[i*4+2]*114)/1000|0;his[v[i]]++}
+ let S2=0,t=0;for(let i=0;i<256;i++){t+=his[i];S2+=i*his[i]}let wB=0,sB=0,mx=-1,th=128;for(let i=0;i<256;i++){wB+=his[i];if(!wB)continue;const wF=t-wB;if(!wF)break;sB+=i*his[i];const mb=sB/wB,mf=(S2-sB)/wF,b=wB*wF*(mb-mf)**2;if(b>mx){mx=b;th=i}}
+ let kara=0;for(let i=0;i<n;i++)if(v[i]<=th)kara++;const koyu=kara<=n/2,q=new Uint8Array(n);for(let i=0;i<n;i++)q[i]=(v[i]<=th)===koyu?1:0;return{q,W,H,S,v}}
+// yazının eğimi (derece): azınlıktaki renk yazı sayılır, satırlar yatay olunca satır toplamları en keskin olur
+function mzEgim(src,r){const{q,W,H}=mzKucuk(src,r,420),P=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(q[y*W+x])P.push(x-W/2,y-H/2);if(P.length<60)return 0;
+ const st=Math.max(1,Math.floor(P.length/2/9000)),puan=d=>{const a=d*Math.PI/180,s=Math.sin(a),c=Math.cos(a),B=new Map();for(let i=0;i<P.length;i+=2*st){const k=Math.round(P[i+1]*c-P[i]*s);B.set(k,(B.get(k)||0)+1)}let o=0;for(const v of B.values())o+=v*v;return o};
+ let en=0,ep=puan(0);const p0=ep;for(let d=-18;d<=18;d+=1.5){if(!d)continue;const p=puan(d);if(p>ep){ep=p;en=d}}for(let d=en-1.25;d<=en+1.25;d+=.25){const p=puan(d);if(p>ep){ep=p;en=d}}
+ return ep>p0*1.04?en:0}
+// bölge döndürülüp düz bir tuvale çizilir (tam çözünürlük, en çok 2400 px genişlik)
+function mzCevir(src,r,d){const[x,y,w,h]=r,S=Math.min(1,2400/w),W=Math.round(w*S),H=Math.round(h*S),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ g.fillStyle='#808080';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.translate(W/2,H/2);g.rotate(-d*Math.PI/180);g.scale(S,S);g.drawImage(src,-(x+w/2),-(y+h/2));return c}
+// yazı satırları: satır boyunca renk değişimi çok olan yatay şeritler. Her şerit için yazının sağı solu da bulunur
+function mzSerit(c){const{q,W,H,S}=mzKucuk(c,[0,0,c.width,c.height],640),T=new Array(H).fill(0),X=[];
+ for(let y=0;y<H;y++){const l=[];for(let x=1;x<W;x++)if(q[y*W+x]!==q[y*W+x-1])l.push(x);T[y]=l.length;X.push(l)}
+ const tp=Math.max(...T);if(tp<6)return[];const sin=Math.max(6,tp*.3),o=[];let y=0;
+ while(y<H){if(T[y]<sin){y++;continue}let a=y,b=y,bos=0;while(b+1<H&&(T[b+1]>=sin||bos<2)){b++;if(T[b]<sin)bos++;else bos=0}b-=bos;y=b+1;const h=b-a+1;if(h<5)continue;
+  // sağ sol: değişimlerin sık olduğu en uzun yatay parça
+  const kb=4,K=Math.ceil(W/kb),cnt=new Array(K).fill(0);for(let yy=a;yy<=b;yy++)for(const x of X[yy])cnt[x/kb|0]++;
+  const esik=Math.max(1,h*.15),bosl=Math.max(2,Math.round(h*1.6/kb));let en=null,i=0;while(i<K){if(cnt[i]<esik){i++;continue}let s=i,e=i,g=0;while(e+1<K&&(cnt[e+1]>=esik||g<bosl)){e++;if(cnt[e]<esik)g++;else g=0}e-=g;if(!en||e-s>en[1]-en[0])en=[s,e];i=e+1}
+  if(!en)continue;const x0=en[0]*kb,x1=(en[1]+1)*kb;if(x1-x0<h*1.2)continue;const py=h*.25,px=h*.4;
+  o.push({r:[Math.max(0,(x0-px)/S),Math.max(0,(a-py)/S),Math.min(c.width,(x1-x0+px*2)/S),Math.min(c.height,(h+py*2)/S)],h:h/S,g:(x1-x0)/S,t:T.slice(a,b+1).reduce((s,v)=>s+v,0)/h})}
+ return o.sort((p,q)=>q.h*q.t-p.h*p.t).slice(0,7)}
+async function mzOkuHam(w,c,t){const{data}=await w.recognize(c);return{m:String(data.text||'').replace(/\s+/g,' ').trim(),c:data.confidence}}
+// bir şeridi birkaç hazırlıkla sıkı okur; aynı sonucu veren hazırlık sayısı güveni artırır
+async function mzSeritOku(w,c,r,t,hh){const rt=hh?[r[0],Math.max(0,r[1]+hh*.17),r[2],hh*1.07]:r;const G=new Map(),V=t==='p'?[[64,0,0,0],[84,0,0,0],[110,0,0,0],[84,0,0,1],[64,0,0,1]]:t==='r'?[[84,0,0,0],[84,1,0,0],[84,0,0,1],[64,0,1,1],[84,1,0,1],[110,0,3,1]]:[[84,0,0,1],[64,0,1,1],[64,0,0,1],[100,0,0,1],[84,0,1,1],[84,1,0,1],[84,1,1,1],[84,0,0,0],[84,0,2,0],[110,0,3,1]];
+ for(const[hy,ters,kal,yer]of V){const k=mzHazir(c,r,hy,!!ters,kal,yer),x=await mzOkuHam(w,k,t),a=t==='p'?mzNorm(x.m):x.m.replace(/[^\d.,]/g,'');
+  if(t!=='p'&&kal<2){const s7=mz7b(rt===r?k:mzHazir(c,rt,hy,!!ters,kal,yer));const d7=s7.replace(/\D/g,'');if(d7.length>=2){const g=G.get(d7)||G.set(d7,{m:s7,n:0,c:0,s:0}).get(d7);g.n+=2;g.s++;g.c=Math.max(g.c,60)}}
+  if(a.replace(/\D/g,'').length<(t==='p'?0:2)||a.length<(t==='p'?3:2))continue;const k2=t==='p'?a:a.replace(/\D/g,''),g=G.get(k2)||G.set(k2,{m:a,n:0,c:0}).get(k2);g.n++;if(x.c>g.c){g.c=x.c;g.m=a}}
+ return[...G].map(([a,g])=>({a,m:g.m,n:g.n,s:g.s||0,c:Math.round(g.c)})).sort((x,y)=>y.n-x.n||y.c-x.c)}
+// t: 'p' plaka ya da kod, 's' km ya da saat göstergesi, 'l' tanker sayacı
+async function mzOkuT(src,r,t){const w=await mzTes(),d=mzEgim(src,r),c=mzCevir(src,r,d),S=t==='s'?mzSerit(c):mzSatirBul(c),o={d,l:[],sr:[]};
+ await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:t==='p'?'ABCDEFGHIJKLMNOPRSTUVYZÇĞİÖŞÜ0123456789- ':'0123456789.,',user_defined_dpi:'300'});
+ for(const s of S){s.ok=await mzSeritOku(w,c,s.r,t,s.h);o.sr.push(s)}
+ if(t==='p'){const G=new Map();for(const s of S)for(const x of s.ok){const g=G.get(x.a)||G.set(x.a,{a:x.a,n:0,c:0}).get(x.a);g.n+=x.n;g.c=Math.max(g.c,x.c)}o.l=[...G.values()].sort((x,y)=>y.n-x.n||y.c-x.c)}
+ if(t==='l'){// satır satır sayılar; iki satır aynı sayıyı gösteriyorsa (tutar ile litre, birim fiyat 1) emin
+  // her satırın güçlü okumaları: en çok okunan ya da en az iki kez okunan
+  const say=new Map();S.forEach((s,i)=>{const b=s.ok.filter(x=>x.a.length>=3),tp=b[0];for(const x of b){if(x!==tp&&x.n<2)continue;o.l.push({a:x.a,n:x.n,c:x.c,sa:i});}
+   // eşleşmede yalnız satırın açık ara en çok okunan sayısı sayılır: ikinci okuma ona yakınsa o satır kararsızdır
+   const b2=b[1];if(tp&&tp.n>=2&&(!b2||tp.n>=b2.n*1.5))say.set(tp.a,(say.get(tp.a)||new Set()).add(i))});
+  o.esit=[...say].filter(([a,z])=>z.size>=2).map(([a])=>a);o.sn=S.length}
+ if(t==='s'){// göstergedeki sözcükler: ODO, km, h yanındaki sayı öne çıkar
+  await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:'',user_defined_dpi:'300'});
+  const k=document.createElement('canvas'),bo=Math.min(2,1600/c.width);k.width=Math.round(c.width*bo);k.height=Math.round(c.height*bo);const g=k.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,k.width,k.height);
+  const{data}=await w.recognize(k,{},{blocks:true,text:true});o.sp=[];
+  for(const b of data.blocks||[])for(const p of b.paragraphs)for(const ln of p.lines){const ws=ln.words.map(x=>x.text);o.sp.push(ln.text.trim());
+   for(let i=0;i<ws.length;i++){const a=ws[i].replace(/[^\d.,]/g,'');if(a.replace(/\D/g,'').length<3)continue;const on=(ws[i-1]||'')+' '+ws[i],son=ws[i]+' '+(ws[i+1]||''),z=(on+' '+son).toLowerCase();
+    const sl=son.toLowerCase(),bag=/\b(odo|0d0|od0|0do|ovo|0v0|ob0|0p0)/.test(z)||/odo|0d0|0p0/.test(ws[i].toLowerCase())?'odo':/^\S*\d\s*km\b/.test(sl)||/km$/.test(ws[i].toLowerCase())?'km':/^\S*\d\s*(h|saat)\b/.test(sl)||/h$/.test(ws[i].toLowerCase())?'h':'',
+     tr=/mesafe|trip|ort|hız|hiz|süre|sure|range|menzil/i.test(ln.text)?1:0,bx=ln.words[i].bbox;
+    o.l.push({a:a.replace(/[,.]\d*$/,m=>bag==='odo'?'':m).replace(/,/g,'.'),bag,tr,r:[bx.x0/bo,bx.y0/bo,(bx.x1-bx.x0)/bo,(bx.y1-bx.y0)/bo],c:Math.round(ln.words[i].confidence)})}}
+  // ODO yanındaki sayı sıkı kırpılıp yine okunur: iki okuma aynıysa emin
+  await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789.,',user_defined_dpi:'300'});
+  for(const x of o.l){const[x0,y0,ww,hh]=x.r,pd=hh*.35;x.ok=await mzSeritOku(w,c,[Math.max(0,x0-pd),Math.max(0,y0-pd),ww+pd*2,hh+pd*2],'r');const d2=x.a.replace(/\D/g,''),top=x.ok[0];x.ayni=x.ok.some(q=>q.a.replace(/\D/g,'')===d2)}}
+ return o}
+// yazı satırları (ikinci yol): harf ya da rakam boyundaki lekeler bulunur, aynı hizadakiler bir satır sayılır.
+// Yazının rengi bilinmediği için iki renk de denenir; geniş şeritler (etiket bantları, çerçeve) ve küçük lekeler (çamur) elenir
+// yerel eşik: her nokta çevresinin ortalamasıyla kıyaslanır, böylece çerçeveye giren koyu kasa, kırmızı gövde ya da parlama satırları bozmaz
+function mzYerel(c,gen){const{W,H,S,v}=mzKucuk(c,[0,0,c.width,c.height],gen),I=new Float64Array((W+1)*(H+1));
+ for(let y=0;y<H;y++){let t=0;for(let x=0;x<W;x++){t+=v[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+t}}
+ const r=Math.max(6,Math.round(Math.min(W,H)/10)),k=[new Uint8Array(W*H),new Uint8Array(W*H)];
+ for(let y=0;y<H;y++){const a=Math.max(0,y-r),b=Math.min(H,y+r+1);for(let x=0;x<W;x++){const l=Math.max(0,x-r),e=Math.min(W,x+r+1),m=(I[b*(W+1)+e]-I[a*(W+1)+e]-I[b*(W+1)+l]+I[a*(W+1)+l])/((b-a)*(e-l)),p=v[y*W+x];
+  if(p<m*.85&&m-p>12)k[0][y*W+x]=1;else if(p>m*1.15&&p-m>12)k[1][y*W+x]=1}}return{k,W,H,S}}
+function mzSatirBul(c){const G=1000,{q,W,H,S}=mzKucuk(c,[0,0,c.width,c.height],G),Y=mzYerel(c,G),o=[];
+ // uzun yatay çizgiler (etiket bandı, çerçeve kenarı) rakamlara yapışınca satır görünmez; bu yüzden çizgileri silinmiş hâlleri de bakılır
+ const kes=Q=>{const z=Q.slice(),L=W*.08;for(let y=0;y<H;y++){let x=0;while(x<W){if(!Q[y*W+x]){x++;continue}const a=x;while(x<W&&Q[y*W+x])x++;if(x-a>L)z.fill(0,y*W+a,y*W+x)}}return z};
+ const M=[q,q.map(x=>x^1),Y.k[0],Y.k[1]];M.push(kes(Y.k[0]),kes(Y.k[1]));
+ for(let mi=0;mi<M.length;mi++){const Q=M[mi],ters=mi&1,DX=mi<4?1:0;const b=new Uint8Array(W*H),R=2;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(Q[y*W+x]!==1)continue;for(let dy=-R;dy<=R;dy++){const Y=y+dy;if(Y<0||Y>=H)continue;for(let dx=-DX;dx<=DX;dx++){const X=x+dx;if(X>=0&&X<W)b[Y*W+X]=1}}}
+  const L=new Int32Array(W*H).fill(-1),K=[],st=[];
+  for(let i=0;i<W*H;i++){if(!b[i]||L[i]>=0)continue;let x0=1e9,x1=-1,y0=1e9,y1=-1,n=0,ke=0;L[i]=K.length;st.push(i);
+   while(st.length){const j=st.pop(),x=j%W,y=j/W|0;n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(!x||!y||x===W-1||y===H-1)ke=1;
+    if(x>0&&b[j-1]&&L[j-1]<0){L[j-1]=K.length;st.push(j-1)}if(x<W-1&&b[j+1]&&L[j+1]<0){L[j+1]=K.length;st.push(j+1)}if(y>0&&b[j-W]&&L[j-W]<0){L[j-W]=K.length;st.push(j-W)}if(y<H-1&&b[j+W]&&L[j+W]<0){L[j+W]=K.length;st.push(j+W)}}
+   const w=x1-x0+1,h=y1-y0+1;K.push({x0,x1,y0,y1,w,h,n,ke,ok:!ke&&h>=Math.max(7,H*.025)&&h<=H*.8&&w<=h*1.35&&n/(w*h)>.1&&n/(w*h)<.97})}
+  const A=K.filter(k=>k.ok).sort((a,b)=>a.x0-b.x0),p=A.map((_,i)=>i),f=i=>p[i]===i?i:p[i]=f(p[i]);
+  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],d=A[j];if(d.x0-a.x1>Math.max(a.h,d.h)*1.6)break;const ov=Math.min(a.y1,d.y1)-Math.max(a.y0,d.y0);if(ov>Math.min(a.h,d.h)*.6&&Math.max(a.h,d.h)/Math.min(a.h,d.h)<1.6)p[f(j)]=f(i)}
+  const G=new Map();A.forEach((k,i)=>{const r=f(i);(G.get(r)||G.set(r,[]).get(r)).push(k)});
+  for(const g of G.values()){if(g.length<3)continue;const x0=Math.min(...g.map(k=>k.x0)),x1=Math.max(...g.map(k=>k.x1)),y0=Math.min(...g.map(k=>k.y0)),y1=Math.max(...g.map(k=>k.y1)),h=y1-y0+1,py=h*.2,px=h*.9;
+   o.push({r:[Math.max(0,(x0-px)/S),Math.max(0,(y0-py)/S),Math.min(c.width,(x1-x0+1+px*2)/S),Math.min(c.height,(h*1.22)/S)],h:h/S,n:g.length,ters,yr:mi>>1})}}
+ // aynı satır iki renkte ya da iki eşikte bulunduysa biri kalır; genel eşikle bulunan önce gelir, yerel eşik yalnız onun kaçırdığını ekler
+ o.sort((a,b)=>(a.yr-b.yr)||(b.n*b.h-a.n*a.h));const s=[];for(const x of o)if(!s.some(y=>Math.abs(y.r[1]-x.r[1])<x.h*.5&&Math.abs(y.r[0]-x.r[0])<x.h*2))s.push(x);return s.slice(0,7)}
+// yedi parçalı (LCD) rakam okuyucu: rakamların yatıklığı düzeltilir, her rakamın yedi parçası tek tek bakılır.
+// Bir parça parlamadan görünmüyorsa en yakın tek rakam alınır; iki rakama eşit yakınsa okunmaz
+const MZ7D={'1111110':'0','0110000':'1','1101101':'2','1111001':'3','0110011':'4','1011011':'5','1011111':'6','1110000':'7','1111111':'8','1111011':'9','0011111':'6','1110011':'9'};
+function mz7b(c){const q0=c._q,W=c._w,H=c._h;if(!q0)return'';let en=null;
+ // rakamları birbirine bağlayan uzun yatay çizgiler (etiket bandı, çerçeve) silinir: rakamın hiçbir parçası bu kadar uzun değildir
+ const q=new Uint8Array(q0),L=H*.55;for(let y=0;y<H;y++){let x=0;while(x<W){if(!q0[y*W+x]){x++;continue}let a=x;while(x<W&&q0[y*W+x])x++;if(x-a>L)for(let i=a;i<x;i++)q[y*W+i]=0}}
+ const o=Math.ceil(H*.4),WW=W+o*2;
+ let r0=-1,r1=-1,rb=-1;{const sa=new Int32Array(H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)sa[y]+=q[y*W+x];for(let y=0;y<=H;y++){if(y<H&&sa[y]>0){if(rb<0)rb=y}else if(rb>=0){if(y-rb>r1-r0){r0=rb;r1=y}rb=-1}}}
+ const ya=Math.round(r0+(r1-r0)*.15),yb=Math.round(r0+(r1-r0)*.85);
+ for(let s=-.35;s<=.351;s+=.05){const col=new Int32Array(WW);for(let y=ya;y<yb;y++){const d=Math.round(s*(y-H/2));for(let x=0;x<W;x++)if(q[y*W+x])col[x+d+o]++}let z=0;for(const v of col)if(v)z++;if(!en||z<en.z)en={s,z}}
+ const{s}=en,px=(x,y)=>{const X=Math.round(x-o-s*(y-H/2));return X>=0&&X<W&&y>=0&&y<H?q[y*W+X]:0};
+ // yazının üstü ve boyu: satırların dolu olduğu en uzun aralık
+ const sat=new Int32Array(H);for(let y=0;y<H;y++)for(let x=0;x<WW;x++)sat[y]+=px(x,y);let Y0=-1,Y1=-1,ba=-1;for(let y=0;y<=H;y++){if(y<H&&sat[y]>0){if(ba<0)ba=y}else if(ba>=0){if(y-ba>Y1-Y0){Y0=ba;Y1=y}ba=-1}}
+ const mh=Y1-Y0;if(mh<8)return'';
+ // lekeler bulunur; küçük alt lekeler noktadır, yatay olarak üst üste binen lekeler aynı rakamın parçalarıdır
+ const lb=new Int32Array(W*H).fill(-1),C=[],st=[];
+ for(let i=0;i<W*H;i++){if(!q[i]||lb[i]>=0)continue;const k={a:1e9,b:-1e9,y0:H,y1:-1,n:0};lb[i]=C.length;st.push(i);
+  while(st.length){const j=st.pop(),X=j%W,y=j/W|0,sx=X+o+s*(y-H/2);k.n++;if(sx<k.a)k.a=sx;if(sx+1>k.b)k.b=sx+1;if(y<k.y0)k.y0=y;if(y>k.y1)k.y1=y;
+   for(const t of[X>0?j-1:-1,X<W-1?j+1:-1,y>0?j-W:-1,y<H-1?j+W:-1])if(t>=0&&q[t]&&lb[t]<0){lb[t]=C.length;st.push(t)}}C.push(k)}
+ const nok=C.filter(k=>k.y0>Y0+mh*.7&&k.y1-k.y0<mh*.3&&k.b-k.a<mh*.3),P=C.filter(k=>!nok.includes(k)&&k.n>2&&k.y1-k.y0>=mh*.06&&!(k.b-k.a>mh*.75&&k.y1-k.y0<mh*.2)).sort((x,y)=>x.a-y.a),kut=[];
+ for(const k of P){const l=kut.at(-1),ov=l?Math.min(l.b,k.b)-Math.max(l.a,k.a):0;if(l&&ov>Math.min(l.b-l.a,k.b-k.a)*.4){l.b=Math.max(l.b,k.b);l.y0=Math.min(l.y0,k.y0);l.y1=Math.max(l.y1,k.y1)}else kut.push({...k})}
+ for(const k of kut){k.a=Math.floor(k.a);k.b=Math.ceil(k.b)}
+ let out='',son=0;
+ for(let i=0;i<kut.length;i++){const k=kut[i],h=k.y1-k.y0,w=k.b-k.a;
+  if(h<mh*.7){if(out)son=1;continue}
+  if(son){if(w<h*.3)continue;return''}
+  if(w<h*.3)out+='1';else{const z=(x0,x1,y0,y1)=>{let S=0,n=0;for(let y=Math.round(k.y0+y0*h);y<Math.round(k.y0+y1*h);y++)for(let xx=Math.round(k.a+x0*w);xx<Math.round(k.a+x1*w);xx++){n++;S+=px(xx,y)}return n?S/n:0},
+   g=[z(.3,.7,0,.14),z(.72,1,.2,.4),z(.72,1,.6,.8),z(.3,.7,.86,1),z(0,.28,.6,.8),z(0,.28,.2,.4),z(.3,.7,.43,.57)].map(v=>v>.28?1:0).join('');
+   let d=MZ7D[g];if(!d){let en1=9,ad=[];for(const[m,r]of Object.entries(MZ7D)){let t=0;for(let j=0;j<7;j++)t+=m[j]!==g[j];if(t<en1){en1=t;ad=[r]}else if(t===en1&&!ad.includes(r))ad.push(r)}if(en1===1&&ad.length===1)d=ad[0];else return''}
+   out+=d}
+  // nokta: bu rakamla sonraki arasında, yalnız altta küçük leke
+  const n=kut[i+1];if(n&&!out.includes('.')&&nok.some(d=>(d.a+d.b)/2>k.b-mh*.12&&(d.a+d.b)/2<n.a+mh*.06))out+='.'}
+ return out}
 // ---- üç fotoğrafla veriş: Mazot ver'e basınca kamera açılır. 1 plaka ya da makinenin üstünde yazan kod, 2 km ya da çalışma saati, 3 tanker sayacı.
 // Sistem okur: makineyi bulur, sayacı ve litreyi yazar. Şoför yalnız çeker; emin olunamayanı dokunarak seçer
 // fotoğraflı vr kaydında not ile kim arasında bilgi durur:
@@ -2984,10 +3104,12 @@ function mzSayAday(l,m){const son=mzSonS(m[2]),k=m[6]==='k',gun=son?Math.max(0,(
 const mzSonT=()=>{let t=null,z0=0;for(const z of mzL()){const me=mzMeta(z);if(me&&me.t>0&&z[0]>z0){z0=z[0];t=me.t}}return t};
 // litre adayları: sayaç her verişte sıfırlanıyorsa okunan litredir, toplam gösteriyorsa önceki toplamdan farktır. Bir makineye 1.500 litreden fazla verilmez
 function mzLtAday(l){const top=mzAyar().sy==='t',sT=top?mzSonT():null,o=[];
- for(const c of l||[]){const a=c.a.replace(/^0+(?=\d)/,'');if(!a||a.length>8)continue;for(const[v0,ek]of[[+a,0],[+a/10,6],[+a/100,20]]){const v=Math.round(v0*10)/10;if(!(v>0))continue;let lt=v,p=c.p-ek;
-  if(top){if(sT==null){o.push({v,lt:0,t:v,p:p-50,n:c.n});continue}lt=Math.round((v-sT)*10)/10;if(!(lt>0&&lt<=1500))continue;p+=40}else{if(lt>1500)continue;if(lt>800)p-=30}
+ for(const c of l||[]){const a=c.a.replace(/^0+(?=\d)/,'');if(!a||a.length>8)continue;for(const[v0,ek]of MZLO===2?[[+a/100,0],[+a/10,10],[+a,20]]:[[+a,0],[+a/10,6],[+a/100,20]]){const v=Math.round(v0*100)/100;if(!(v>0))continue;let lt=v,p=c.p-ek;
+  if(top){if(sT==null){o.push({v,lt:0,t:v,p:p-50,n:c.n});continue}lt=Math.round((v-sT)*100)/100;if(!(lt>0&&lt<=1500))continue;p+=40}else{if(lt>1500)continue;if(lt>800)p-=30}
   o.push({v:lt,t:top?v:0,p,n:c.n})}}
  o.sort((x,y)=>y.p-x.p);const s=[];for(const x of o)if(!s.some(y=>y.v===x.v))s.push(x);return{l:s,top,sT}}
+// tanker sayacı litreyi iki ondalıkla gösteriyor (36,01): okunan rakamlar böyle bölünür
+const MZLO=2,mzNd=v=>mzN(v,v%1?(Math.round(v*10)===v*10?1:2):0);
 const mzMes=(a,b)=>{if(!a||!b)return null;const R=6371e3,r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.round(Math.sqrt(x*x+y*y)*R)};
 let mzK=null;
 const MZKA={plk:['Plakayı çek','Plaka yoksa makinenin üstünde yazan kodu çek'],say:['Göstergeyi çek','Yalnız göstergeyi çerçeveye al'],ltr:['Tankerin sayacını çek','Verdiğin litre okunacak']},
@@ -2997,18 +3119,23 @@ function mzKAc(mid){if(mzK)return;mzK={ta:Date.now(),a:'plk',ist:mid||'',f:[null
  if(navigator.geolocation)try{mzK.w=navigator.geolocation.watchPosition(p=>{if(mzK)mzK.g=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy),Date.now()]},()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}catch(e){}
  try{navigator.geolocation?.getCurrentPosition(p=>{if(mzK)mzK.g=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy),Date.now()]},()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}catch(e){}
  mzKKam();mzTes().catch(()=>{if(mzK){mzK.ocr=0;mzKciz()}})}
-async function mzKKam(){const K=mzK;try{if(!navigator.mediaDevices?.getUserMedia)throw 0;const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+async function mzKKam(){const K=mzK;try{if(!navigator.mediaDevices?.getUserMedia)throw 0;const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}},audio:false});
  if(mzK!==K){st.getTracks().forEach(t=>t.stop());return}K.st=st;K.hata='';mzKciz()}catch(e){if(mzK===K){K.hata='kamera';mzKciz()}}}
 function mzKKapat(){const K=mzK;if(!K)return;K.dur=1;K.st?.getTracks().forEach(t=>t.stop());if(K.w!=null)try{navigator.geolocation.clearWatch(K.w)}catch(e){}for(const f of K.f)if(f?.u)URL.revokeObjectURL(f.u);mzK=null;const E=$('mzkam');E.classList.remove('ac');E.innerHTML='';if(!$('mzfb').classList.contains('ac'))document.documentElement.classList.remove('mzkam');mzciz()}
 // ekrandaki çerçevenin videodaki yeri (video ekranı kaplayacak kadar büyütülüp kırpılıyor)
 function mzKCer(){const v=$('mzkv'),c=$('mzkc'),s=v.getBoundingClientRect(),g=c.getBoundingClientRect(),vw=v.videoWidth,vh=v.videoHeight,o=Math.max(s.width/vw,s.height/vh),ox=(s.width-vw*o)/2,oy=(s.height-vh*o)/2;
  const x=Math.max(0,(g.left-s.left-ox)/o),y=Math.max(0,(g.top-s.top-oy)/o);return[x,y,Math.min(vw-x,g.width/o),Math.min(vh-y,g.height/o)]}
-function mzKKare(){const v=$('mzkv'),o=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*o);c.height=Math.round(v.videoHeight*o);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
- return new Promise(ok=>c.toBlob(b=>ok({b,c,o}),'image/jpeg',.7))}
+// kare: okumak için kameranın tam çözünürlüğü (t), saklamak için 1280 piksellik küçük kopya (c)
+function mzKKare(tam){const v=$('mzkv'),W=v.videoWidth,H=v.videoHeight,o=Math.min(1,1280/Math.max(W,H)),c=document.createElement('canvas');let t=null;
+ if(tam){t=document.createElement('canvas');t.width=W;t.height=H;t.getContext('2d').drawImage(v,0,0,W,H)}
+ c.width=Math.round(W*o);c.height=Math.round(H*o);c.getContext('2d').drawImage(t||v,0,0,c.width,c.height);
+ return new Promise(ok=>c.toBlob(b=>ok({b,c,o,t}),'image/jpeg',.7))}
+// çerçeve biraz genişletilir: yazı çerçevenin kenarına taşmışsa da okunsun
+const mzKGen=(r,v)=>{const[x,y,w,h]=r,W=v.videoWidth,H=v.videoHeight,nw=Math.min(W,w*1.2),nh=Math.min(H,h*1.5),nx=Math.max(0,Math.min(W-nw,x-(nw-w)/2)),ny=Math.max(0,Math.min(H-nh,y-(nh-h)/2));return[nx,ny,nw,nh]};
 const mzKSira=()=>{const K=mzK;return K.a==='plk'?0:K.a==='say'?1:2},
-mzKDeg=(K,i)=>i===0?(K.mid?mzKod(mzMak().get(K.mid)):''):i===1?(K.s==='y'?'Sayaç yok':K.sv?mzN(K.sv,K.sv%1?1:0):''):K.lv?mzN(K.lv,K.lv%1?1:0)+' lt':'';
+mzKDeg=(K,i)=>i===0?(K.mid?mzKod(mzMak().get(K.mid)):''):i===1?(K.s==='y'?'Sayaç yok':K.sv?mzNd(K.sv):''):K.lv?mzNd(K.lv)+' lt':'';
 function mzKciz(){const K=mzK,E=$('mzkam');if(!K)return;const M=mzMak(),m=M.get(K.mid),bir=m?.[6]==='k'?'Km':'Saat';
- if(K.ok){const z=K.ok;E.innerHTML=`<div class="mz-wk"><div class="mz-wt">${mzIk.ok}</div><h2>Kaydedildi</h2><p>${es(mzKod(M.get(z[3])))}, ${mzN(mzS(z[4]),mzS(z[4])%1?1:0)} lt</p><button class="mz-b1 mz-wb" data-mzkx="yine">Sıradaki makine</button><button class="mz-wb" data-mzkx="kapat">Bitti</button></div>`;E.querySelector('.mz-wb')?.focus();return}
+ if(K.ok){const z=K.ok;E.innerHTML=`<div class="mz-wk"><div class="mz-wt">${mzIk.ok}</div><h2>Kaydedildi</h2><p>${es(mzKod(M.get(z[3])))}, ${mzNd(mzS(z[4]))} lt</p><button class="mz-b1 mz-wb" data-mzkx="yine">Sıradaki makine</button><button class="mz-wb" data-mzkx="kapat">Bitti</button></div>`;E.querySelector('.mz-wb')?.focus();return}
  const adim=['Makine',bir==='Km'?'Km':'Saat','Litre'],ust=`<header class="mz-wu"><button data-mzkx="kapat">Vazgeç</button><h2>Makineye mazot ver</h2><span class="mz-wn" aria-label="Adım">${[0,1,2].map(i=>`<i${i<=(K.a==='son'?3:mzKSira())?' class="ac"':''}></i>`).join('')}</span></header>`;
  if(K.a==='son'){const sat=(i,et,v,u)=>`<button class="mz-ws" data-mzkd="${i}"><small>${et}</small><b>${es(v||'—')}</b><em>${u?'Düzelt':'Seç'}</em></button>`;
   E.innerHTML=`${ust}<div class="mz-wg"><div class="mz-kf">${K.f.map((f,i)=>f?`<img src="${f.u}" alt="${adim[i]} fotoğrafı">`:`<span>${i===1&&K.s==='y'?'Sayaç yok':'Fotoğraf yok'}</span>`).join('')}</div>
@@ -3020,8 +3147,8 @@ function mzKciz(){const K=mzK,E=$('mzkam');if(!K)return;const M=mzMak(),m=M.get(
     b=m=>`<button data-mzkm="${es(m[2])}"${m[2]===K.mid?' aria-pressed="true"':''}><b>${es(mzKod(m))}</b><span>${es(mzAlt(m)||m[3])}</span><small>${es(m[3])}</small></button>`;
    g=`<p class="mz-wsr">${K.oa?`Okunan: <b class="mz-ko">${es(K.oa)}</b>. Hangi makine?`:'Hangi makine?'}</p>${K.oa&&!l.length?'<p class="mz-wip">Listede bu yazıyla makine yok. Bir kez seçersen sonra kendisi tanır.</p>':''}${l.length&&!K.hep?`<div class="mz-tl">${l.map(b).join('')}</div>`:''}
    ${K.hep?`<div class="mz-tl">${hep.map(b).join('')}</div>`:`<button class="mz-wl" data-mzkx="hep">Tüm makineleri göster</button>`}`}
-  else{const v=K.gir??'',c=(K.ad||[]).slice(0,4);g=`${K.f[i]?`<img class="mz-kb" src="${K.f[i].u}" alt="">`:''}<p class="mz-wsr">${i===1?`${bir} kaç?`:'Kaç litre verdin?'}</p>
-   ${c.length?`<div class="mz-hz">${c.map(x=>`<button data-mzkv="${x.v}">${mzN(x.v,x.v%1?1:0)}</button>`).join('')}</div>`:''}
+  else{const v=K.gir??'',c=(K.ad||[]).slice(0,4);g=`${K.f[i]?`<img class="mz-kb" src="${K.f[i].u}" alt="">`:''}<p class="mz-wsr">${i===1?`${bir} kaç?`:'Kaç litre verdin?'}</p>${c.length&&!v?`<p class="mz-wip">Fotoğraftan emin olamadım. Doğru olana dokun ya da yaz.</p>`:''}
+   ${c.length?`<div class="mz-hz">${c.map(x=>`<button data-mzkv="${x.v}">${mzNd(x.v)}</button>`).join('')}</div>`:''}
    <div class="mz-ek-g"><b>${mzKF(v)}</b><span>${i===1?bir.toLocaleLowerCase('tr'):'lt'}</span></div><p id="mzkh" class="mz-wip"></p>${mzTus().replace(/data-mzwt/g,'data-mzkt')}`}
   E.innerHTML=`${ust}<div class="mz-wg">${g}</div>${i?`<footer class="mz-wa"><button class="mz-b1 mz-wi" data-mzkx="tamam">Tamam</button></footer>`:''}`;return}
  const[b1,b2]=MZKA[K.a],adlar={say:`${bir==='Km'?'Aracın km göstergesini':'Çalışma saatini'} çek`},top=m?.[6]==='y'?2:3,no=K.a==='plk'?1:K.a==='say'?2:top,gec=K.gec&&K.gec.z>Date.now()?K.gec:null;
@@ -3029,22 +3156,53 @@ function mzKciz(){const K=mzK,E=$('mzkam');if(!K)return;const M=mzMak(),m=M.get(
   <div class="mz-ki"><span class="mz-kn">${K.a==='plk'&&!K.mid?'1':no} / ${top}</span><b>${es(adlar[K.a]||b1)}</b>${b2?`<small>${es(b2)}</small>`:''}</div><p id="mzko" class="mz-ko2" role="status">${K.hata==='kamera'?'Kamera açılamadı. Telefonun ayarlarından bu siteye kamera izni ver.':!K.ocr?'Okuyucu inemedi. Çek, sonra dokunarak seç.':K.not||'Çerçeveye al, düğmeye bas.'}</p>${gec?`<div class="mz-kg" role="status"><p>✓ ${es(gec.v)}</p><span>${no} / ${top}</span><b>${es(adlar[K.a]||b1)}</b></div>`:''}</div>
   <footer class="mz-kd">${K.hata==='kamera'?'<button data-mzkx="elle">Elle gir</button>':K.a==='plk'?'<button data-mzkx="liste">Listeden seç</button>':K.a==='say'?'<button data-mzkx="yok">Sayaç yok</button>':'<span></span>'}<button class="mz-kx" data-mzkx="cek" aria-label="Çek"><i></i></button>${K.a!=='plk'?'<button data-mzkx="plk">Plakaya dön</button>':'<span></span>'}</footer>`;
  const v=$('mzkv');if(K.st){v.srcObject=K.st;v.play().catch(()=>{});v.onloadeddata=()=>mzKdon();if(v.readyState>=2)mzKdon()}}
-async function mzKdon(){const K=mzK;if(!K||K.mesgul||!K.st||K.dur||!K.ocr||!['plk','say','ltr'].includes(K.a))return;const v=$('mzkv');if(!v||v.readyState<2||!v.videoWidth)return;
- K.mesgul=1;const a=K.a;try{const x=await mzOku(v,mzKCer(),a==='plk'?'p':'r');if(mzK===K&&!K.dur&&K.a===a)await mzKIsle(x,null)}catch(e){}finally{K.mesgul=0;if(mzK===K&&!K.dur&&['plk','say','ltr'].includes(K.a))setTimeout(mzKdon,200)}}
+// canlı ipucu yalnız plakada: km ve tanker sayacında eski hızlı okuyucu yanıltıcı sayı gösterebiliyordu, onlar yalnız düğmeye basınca okunur
+async function mzKdon(){const K=mzK;if(!K||K.mesgul||!K.st||K.dur||!K.ocr||K.a!=='plk')return;const v=$('mzkv');if(!v||v.readyState<2||!v.videoWidth)return;
+ K.mesgul=1;const a=K.a;try{const x=await mzOku(v,mzKCer(),a==='plk'?'p':'r');if(mzK===K&&!K.dur&&K.a===a)await mzKIsle(x,null)}catch(e){}finally{K.mesgul=0;if(mzK===K&&!K.dur&&K.a==='plk')setTimeout(mzKdon,200)}}
 const mzKYaz=(s,z)=>{if(!mzK||!z&&mzK.uzT>Date.now())return;mzK.not=s;const e=$('mzko');if(e)e.textContent=s};
 // okunan: canlı görüntüden (f yok) ya da çekilen fotoğraftan (f var). Canlıda aynı sonuç art arda iki kez gelince kabul edilir
 async function mzKIsle(x,f){const K=mzK,M=mzMak();
+ if(x.yeni)return mzKIsleT(x,f);
  if(K.a==='plk'){const a=mzNorm(x.a),l=mzEsle(a);if(K.ist&&l.some(y=>y.m[2]===K.ist)&&l[0].m[2]!==K.ist){const y=l.find(y=>y.m[2]===K.ist);if(y.d<=l[0].d+.5)l.unshift(y)}
   const ok=mzTamam(l,a),b=l[0];if(a&&!f)mzKYaz(ok?`${mzKod(b.m)} görünüyor. Düğmeye bas.`:`Okunan: ${x.m||a}`);
   if(ok&&f){K.mid=b.m[2];K.p=a;K.e='o';return mzKAl(0,f)}
   if(f&&K.ist&&!(ok&&b.m[2]!==K.ist)){K.mid=K.ist;K.p=a;K.e=ok?'o':'l';return mzKAl(0,f)}
   K.son=ok?b.m[2]:null;if(f){K.oa=a;K.ad=l;K.f[0]=f;K.k[0]=await mzKGpsAl();if(mzK!==K)return;return mzKSec(0)}return}
  const m=M.get(K.mid),i=K.a==='say'?1:2,A=i===1?mzSayAday(x.l,m):mzLtAday(x.l),b=A.l[0];
- if(b&&!f)mzKYaz(`Okunan: ${mzN(b.v,b.v%1?1:0)}${i===2?' lt':''}. Düğmeye bas.`);
+ if(b&&!f)mzKYaz(`Okunan: ${mzNd(b.v)}${i===2?' lt':''}. Düğmeye bas.`);
  const ayni=i===2&&K.sr&&mzNorm(x.a)===K.sr,emin=b&&!ayni&&f&&(A.top&&A.sT==null&&i===2?0:b.n>=1);
  if(ayni&&!f)return mzKYaz('Tankerin sayacına çevir');
  if(b&&emin){if(i===1){K.sv=b.v;K.s='o';K.sr=mzNorm(x.a)}else{K.lv=b.v;K.l='o';if(b.t)K.t=b.t}return mzKAl(i,f)}
  K.son=b?b.v:null;if(f){K.ad=A.l;K.f[i]=f;K.k[i]=await mzKGpsAl();if(mzK!==K)return;if(i===2&&A.top&&A.sT==null){if(b)K.t=b.t;K.ad=[]}return mzKSec(i)}}
+// ---- deklanşörde çekilen fotoğrafın kararı: yalnız emin olunan değer kendiliğinden yazılır.
+// Emin olunmayanda kutu boş kalır, okunanlar seçenek olarak gösterilir, şoför dokunur ya da yazar
+// plaka: her okuma makine listesiyle ayrı ayrı eşlenir; güçlü eşleşme tek bir makineye çıkıyorsa emin
+function mzPlkKar(R){const S=new Map(),T=new Map();let en=null;
+ for(const r of R||[]){const a=mzNorm(r.a);if(a.length<3)continue;const l=mzEsle(a);if(!l.length)continue;if(!en||l[0].d<en.d)en={a,d:l[0].d};
+  for(const y of l){const t=T.get(y.m[2]);if(!t||y.d<t.d)T.set(y.m[2],y)}
+  if(mzTamam(l,a)){const id=l[0].m[2],g=S.get(id);if(!g||l[0].d<g.d)S.set(id,{a,d:l[0].d})}}
+ const l=[...T.values()].sort((x,y)=>x.d-y.d);if(S.size===1){const[id,g]=[...S][0];return{a:g.a,l:[T.get(id),...l.filter(y=>y.m[2]!==id)],ok:1}}
+ return{a:en?en.a:'',l,ok:0}}
+// km ya da saat: ODO (ya da km göstergesinde ondalıksız km, saat göstergesinde h) yanındaki sayı, iki ayrı okuma aynıysa
+// ve önceki okumaya göre olabilecek bir değerse emin. Yol ölçer (trip), ortalama, süre satırlarındaki sayılar sayılmaz
+function mzSayKar(x,m){const k=m[6]==='k',l=[],G=new Set();
+ for(const c of x.l||[]){const dec=/[.,]\d/.test(c.a),d=c.a.replace(/\D/g,'');if(d.length<2)continue;const tam=k||c.bag==='odo',a=tam?c.a.replace(/[.,]\d*$/,'').replace(/\D/g,''):d;if(a.length<2)continue;
+  const guc=!!(c.ayni&&!c.tr&&(c.bag==='odo'||(k?c.bag==='km'&&!dec:c.bag==='h')));l.push({a,p:(guc?100:0)+(c.bag?30:0)+(c.ayni?20:0)-(c.tr?60:0),n:c.ayni?2:1});
+  if(guc)G.add(!tam&&dec?+a/10:+a)}
+ for(const s of x.sr||[])for(const o of(s.ok||[]).slice(0,2)){const d=o.a.replace(/\D/g,'');if(d.length>=3&&!l.some(y=>y.a===d))l.push({a:d,p:o.n,n:o.n})}
+ const A=mzSayAday(l,m),ok=[...new Set(A.l.filter(y=>G.has(y.v)).map(y=>y.v))];return{A,v:ok.length===1?ok[0]:null}}
+// litre: tanker sayacında tutar ve litre satırları aynı sayıyı gösteriyorsa (birim fiyat 1) emin. Sayaç toplam gösteriyorsa yine sorulur
+function mzLtKar(x,K){const E=x.esit||[],l=(x.l||[]).map(c=>({a:c.a,p:c.n*5+(E.includes(c.a)?100:0),n:c.n})),A=mzLtAday(l);let v=null;
+ if(E.length===1&&!A.top&&!(K.sv&&E[0]===String(K.sv).replace(/\D/g,''))){const w=Math.round(+E[0]/(MZLO===2?100:1)*100)/100;if(A.l.some(y=>y.v===w)){v=w;A.l.sort((a,b)=>(b.v===w)-(a.v===w))}}
+ return{A,v}}
+async function mzKIsleT(x,f){const K=mzK,M=mzMak();if(!f)return;
+ if(K.a==='plk'){const P=mzPlkKar(x.l),b=P.l[0];
+  if(K.ist){if(!(P.ok&&b.m[2]!==K.ist)){K.mid=K.ist;K.p=P.a;K.e=P.ok?'o':'l';return mzKAl(0,f)}}
+  else if(P.ok){K.mid=b.m[2];K.p=P.a;K.e='o';return mzKAl(0,f)}
+  K.son=null;K.oa=P.a;K.ad=P.l;K.f[0]=f;K.k[0]=await mzKGpsAl();if(mzK!==K)return;return mzKSec(0)}
+ const m=M.get(K.mid),i=K.a==='say'?1:2,R=i===1?mzSayKar(x,m):mzLtKar(x,K),A=R.A,b=A.l[0];
+ if(R.v!=null){if(i===1){K.sv=R.v;K.s='o'}else{K.lv=R.v;K.l='o'}return mzKAl(i,f)}
+ K.son=null;K.ad=A.l;K.f[i]=f;K.k[i]=await mzKGpsAl();if(mzK!==K)return;if(i===2&&A.top&&A.sT==null){if(b)K.t=b.t;K.ad=[]}return mzKSec(i)}
 const mzKGps=()=>{const g=mzK?.g;return g&&Date.now()-g[3]<30000?g.slice(0,3):0},
 mzKGpsAl=()=>new Promise(ok=>{const K=mzK,g=mzKGps();if(g||!navigator.geolocation)return ok(g);let b=0;const bit=()=>{if(!b){b=1;ok(mzK===K?mzKGps():0)}};setTimeout(bit,4000);
  try{navigator.geolocation.getCurrentPosition(p=>{if(mzK===K)K.g=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy),Date.now()];bit()},bit,{enableHighAccuracy:true,maximumAge:5000,timeout:4000})}catch(e){bit()}});
@@ -3056,11 +3214,11 @@ async function mzKAl(i,f){const K=mzK;K.dur=1;try{f=f||await mzKKare();if(mzK!==
 function mzKIleri(i){const K=mzK,m=mzMak().get(K.mid);K.son=null;K.ta=Date.now();K.not='';K.ad=null;K.gir=null;
  if(K.duz){K.duz=0;K.a='son'}else if(i===0)K.a=m?.[6]==='y'?'ltr':'say';else if(i===1)K.a='ltr';else K.a='son';
  if(i===0&&m?.[6]==='y'){K.s='y'}mzKciz()}
-function mzKSec(i){const K=mzK;K.a='sec';K.si=i;K.hep=i===0&&!(K.ad||[]).some(x=>x.d<=Math.max(1.5,(K.oa||'').length*.45))?1:0;if(i){const v=i===1?K.sv:K.lv;K.gir=v?mzSy(v):K.ad?.[0]&&K.ad[0].n>=1?mzSy(K.ad[0].v):''}mzKciz()}
-async function mzKCek(){const K=mzK;if(!K||K.dur||!K.st||K.gec&&K.gec.z>Date.now())return;K.dur=1;mzKYaz('Bakılıyor…');try{const f=await mzKKare(),a=K.a;f.u=URL.createObjectURL(f.b);let x={a:'',l:[]};
-  if(K.ocr)x=await mzOku(f.c,mzKCer().map(q=>q*f.o),a==='plk'?'p':'r').catch(()=>({a:'',l:[]}))
+function mzKSec(i){const K=mzK;K.a='sec';K.si=i;K.hep=i===0&&!(K.ad||[]).some(x=>x.d<=Math.max(1.5,(K.oa||'').length*.45))?1:0;if(i){const v=i===1?K.sv:K.lv;K.gir=v?mzSy(v):''}mzKciz()}
+async function mzKCek(){const K=mzK;if(!K||K.dur||!K.st||K.gec&&K.gec.z>Date.now())return;K.dur=1;mzKYaz('Bakılıyor…');try{const f=await mzKKare(1),a=K.a;f.u=URL.createObjectURL(f.b);let x={a:'',l:[],yeni:1};
+  if(K.ocr)x=await mzOkuT(f.t,mzKGen(mzKCer(),$('mzkv')),a==='plk'?'p':a==='say'?'s':'l').then(o=>({...o,yeni:1})).catch(()=>({a:'',l:[],yeni:1}));f.t=null
   if(mzK!==K)return;K.dur=0;await mzKIsle(x,f)}finally{if(mzK===K)K.dur=0}}
-function mzKTus(k){const K=mzK;let v=K.gir||'';if(k==='⌫')v=v.slice(0,-1);else if(k===','){if(!v.includes(','))v=(v||'0')+','}else if(/^\d$/.test(k)){if(v==='0')v='';const[a,b]=v.split(',');if(b!=null?b.length<1:(a||'').length<7)v+=k}K.gir=v;mzKciz()}
+function mzKTus(k){const K=mzK;let v=K.gir||'';if(k==='⌫')v=v.slice(0,-1);else if(k===','){if(!v.includes(','))v=(v||'0')+','}else if(/^\d$/.test(k)){if(v==='0')v='';const[a,b]=v.split(',');if(b!=null?b.length<(K.si===2?2:1):(a||'').length<7)v+=k}K.gir=v;mzKciz()}
 // elle seçilen ya da yazılan değer: kayıtta "elle" diye durur, mühendis görür
 function mzKTamam(){const K=mzK,i=K.si,v=mzS(K.gir),m=mzMak().get(K.mid),h=s=>{const e=$('mzkh');if(e){e.textContent=s;e.className='mz-wu-r'}};
  if(!(v>0))return h(i===1?'Sayacı seç ya da yaz.':'Litreyi seç ya da yaz.');
